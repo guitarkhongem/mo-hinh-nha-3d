@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Mô hình 3D nhà một tầng</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<main id="stage">
+  <canvas id="cv" aria-label="Mô hình 3D ngôi nhà. Kéo để xoay, cuộn để phóng to."></canvas>
+  <div id="tags"></div>
+  <header><h1>Nhà một tầng</h1><p id="hint">Đang tải mô hình…</p></header>
+  <div id="info" hidden></div>
+  <div id="pad" hidden>
+    <button data-k="w" aria-label="Đi tới">↑</button><button data-k="a" aria-label="Sang trái">←</button><button data-k="s" aria-label="Lùi">↓</button><button data-k="d" aria-label="Sang phải">→</button>
+  </div>
+  <nav id="views" class="scroll" aria-label="Góc xem"></nav>
+</main>
+<aside>
+  <div id="tabs" role="tablist"></div>
+  <section id="t-part"></section>
+  <section id="t-ask" hidden></section>
+  <section id="t-layer" hidden></section>
+  <section id="t-sun" hidden></section>
+</aside>
+<script src="three.min.js"></script>
+<script src="OrbitControls.js"></script>
+<script src="data.js"></script>
+<script src="analysis.js"></script>
+<script src="house.js"></script>
+<script src="app.js"></script>
+</body></html>
