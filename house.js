@@ -147,15 +147,15 @@ function buildHouse(roofVer,clip){
  // ---- NƯỚC
  const pipe=(pts,r,m,i)=>{for(let k=0;k<pts.length-1;k++){const a=new THREE.Vector3(pts[k][0],pts[k][2],-pts[k][1]),b=new THREE.Vector3(pts[k+1][0],pts[k+1][2],-pts[k+1][1]),d=b.clone().sub(a),g=new THREE.CylinderGeometry(r,r,d.length()+r,14);const q=add('water',g,m,i);q.position.copy(a.add(b).multiplyScalar(.5));q.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize())}};
  const cold=M('#1677c9'),soil=M('#7a4a1e'),grey=M('#5b7f3a'),rain=M('#17a6b8');
- const sx=29.85,z0=-.71+.055,zs=d=>z0+.02*d,L=sx-13.45;i=['Ống thoát xí D110','Dốc 2%, dài khoảng 19 m. Cao độ hiểu theo mặt sân sau','N-03, N-07'];
+ const sx=29.85,z0=-.71+.055,zs=d=>z0+.02*d,L=sx-13.45;i=['Ống thoát xí D110','Dốc 2%, dài khoảng 19 m. Cao độ hiểu theo mặt sân sau','N-03, N-09'];
  pipe([[13.45,5.45,-.05],[13.45,5.45,zs(L+2.95)],[13.45,2.5,zs(L)],[sx,2.5,z0]],.055,soil,i);pipe([[26.05,1.6,-.05],[26.05,1.6,zs(3.8)+.02],[26.05,2.5,zs(3.8)]],.055,soil,i);
- const zo=x=>-.76+.055-.02*(29.9-x);i=['Ống thoát ra đường D110','Dốc 2%, đáy ống ở mặt tiền khoảng −1,37','N-03, N-07'];
+ const zo=x=>-.76+.055-.02*(29.9-x);i=['Ống thoát ra đường D110','Dốc 2%, đáy ống ở mặt tiền khoảng −1,37','N-03, N-09'];
  pipe([[29.9,.88,zo(29.9)],[-16,.88,zo(-16)]],.055,grey,i);pipe([[28.1,1.02,zo(28.1)],[-16,1.02,zo(-16)]],.055,grey,i);pipe([[28.1,1.02,zo(28.1)],[28.1,2.2,-.2]],.045,grey,i);pipe([[24.95,1.45,.4],[24.95,1.45,-.2],[24.95,1.02,zo(24.95)]],.03,grey,i);pipe([[27.2,1.5,-.1],[27.2,1.02,zo(27.2)]],.04,grey,i);
  pipe([[14.7,5.4,-.12],[12.1,5.4,-.2],[12.1,1.02,zo(12.1)]],.045,grey,i);pipe([[10,.2,.4],[10,.2,-.3],[10,1.02,zo(10)]],.03,grey,i);
  for(const x of[12.05,15.2])pipe([[x,.17,3.95],[x,.17,-.6],[x-.2,.88,zo(x-.2)]],.045,rain,['Ống đứng nước mưa D90','Hai ống cho cả rãnh giữa nhà','N-03']);
  const TK=['Bồn nước 1,5 m³','Đặt theo N-02, chạm lớp mái tại đầu phía sau','N-02, N-04'];{const g=new THREE.CylinderGeometry(.55,.55,1.73,32);g.rotateZ(Math.PI/2);g.translate(8.605,4.55,-3.14);add('water',g,M('#4d8fc4'),TK);for(const x of[8,9.2])box('water',x-.05,x+.05,2.7,3.58,3.85,4.15,dark,TK)}
  i=['Ống cấp nước lạnh','D25 đến D50','N-01, N-02'];pipe([[8.45,3.7,3.95],[8.45,3.9,3.95],[11.65,3.9,3.95],[11.65,5.6,3.95],[11.65,5.6,.5],[14.7,5.6,.5]],.022,cold,i);pipe([[11.65,4.5,3.95],[23.9,4.5,3.95],[23.9,1.25,3.95],[23.9,1.25,3.4],[27.35,1.3,3.4],[27.35,1.3,.6]],.018,cold,i);pipe([[11.65,5.6,.5],[11.0,5.6,.5],[11.0,5.6,3.6],[10.2,5.6,3.6],[10.2,.15,3.6],[10.2,.15,.6]],.014,cold,i);
- i=['Bể tự hoại','Đo từ nét vẽ N-03, sâu khoảng 1,8 m','N-03, N-07'];const tk=M('#8b8f8c',{transparent:true,opacity:.55});box('water',29.87,31.83,1.2,3.61,-2.1,-.32,tk,i);box('water',29.87,30.78,.22,1.08,-1.3,-.32,tk,['Hố ga','Đo từ nét vẽ','N-03']);
+ i=['Bể tự hoại','Đo từ nét vẽ N-03, sâu khoảng 1,8 m','N-03, N-09'];const tk=M('#8b8f8c',{transparent:true,opacity:.55});box('water',29.87,31.83,1.2,3.61,-2.1,-.32,tk,i);box('water',29.87,30.78,.22,1.08,-1.3,-.32,tk,['Hố ga','Đo từ nét vẽ','N-03']);
  for(const[x,y]of[[13.45,4.1],[15.4,2.5],[19.25,2.5]]){const g=new THREE.TorusGeometry(.17,.035,10,28);if(y==2.5)g.rotateY(Y);g.translate(x+(y==2.5?-.13:0),zs(sx-x+(y>3?y-2.5:0)),-y+(y==2.5?0:.13));add('water',g,red,['Ống đụng dầm móng','Xem điểm 4','N-03, KC.09'])}
 
  // ---- DẤU KIỂM TRA TRƯỚC KHI ĐỔ BÊ TÔNG (xem site.js)

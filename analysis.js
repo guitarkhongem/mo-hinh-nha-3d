@@ -32,7 +32,7 @@ const PARTS={
  mong:{n:'Móng và nền',go:['struct',[-5,-14,5],[13,2.9,-.8]],t:'Thép móng, dầm móng, móng tường trong bảng KC.03 và KC.13 cộng lại 2.183 kg, chưa tính hao hụt và bể tự hoại.',q:[3,4,5,16,17,18,12],s:'KT-08; KC.01 đến KC.06, KC.09 đến KC.13'},
  khung:{n:'Cột, dầm, sàn mái, tường',go:['struct',[-3,-17,11],[15,2.9,1.4]],t:'Thép cột, dầm mái, sàn mái, giằng mái cộng lại 3.862 kg: cột 566, dầm mái 1.483, sàn mái 1.684, giằng 129. Chưa tính hao hụt và lanh tô.',q:[20,3,2,12],s:'KC.07, KC.08, KC.14 đến KC.21'},
  mai:{n:'Mái ngói',go:['all',[-8,-16,13],[13,2.9,4]],t:'Hai mái dốc lệch nhau, mái trước cao +5,750, mái sau +6,350 theo mặt cắt. Phần mái kính và rãnh nước nằm ở giữa.',q:[1,2,19,22,9,14],s:'KT-02, KT-04, KT-06, KT-09, KT-11; KC.20, KC.21'},
- nuoc:{n:'Cấp nước, thoát nước',go:['mep',[1,-19,12],[16,2.9,0]],t:'Nâu là thoát xí, xanh lá là thoát ra đường, xanh ngọc là nước mưa, xanh dương là nước cấp.',q:[4,5,2,9,10],s:'N-02, N-03, N-04, N-07'},
+ nuoc:{n:'Cấp nước, thoát nước',go:['mep',[1,-19,12],[16,2.9,0]],t:'Nâu là thoát xí, xanh lá là thoát ra đường, xanh ngọc là nước mưa, xanh dương là nước cấp.',q:[4,5,2,9,10],s:'N-02, N-03, N-04, N-09'},
  dien:{n:'Điện',go:['plan'],t:'Mô hình chưa dựng dây và thiết bị điện, nên phần này chỉ có nội dung đối chiếu.',q:[7,21],s:'Đ-02, Đ-03, Đ-07'},
  cua:{n:'Cửa và kính',go:['all',[-13,-9,5],[4,2.9,1.6]],t:'Bấm từng cửa trên mô hình để xem mã và kích thước theo bản vẽ.',q:[6,8,23],s:'KT-13, KT-19 đến KT-24'},
  hoan:{n:'Gạch, đá, trần, sơn',go:['plan'],t:'Vật liệu hoàn thiện theo bản vẽ kiến trúc và ảnh phối cảnh.',q:[11,15],s:'KT-08, KT-15 đến KT-18'},
@@ -48,7 +48,7 @@ const PARTS={
  r9:{r:[24.4,27.6,1.2,2.7],q:[11],s:'KT-15, KT-16, KT-23'},
  r10:{r:[15.4,26.6,0,1.4],q:[],s:'KT-03, KT-21',m:['Hành lang không có cửa sổ, nên ban ngày sáng chủ yếu nhờ sân trong và cửa D3.']},
  r11:{r:[27.6,29.1,0,2.7],q:[11],s:'KT-03'},
- r12:{r:[29.1,32.2,0,5.8],q:[3,4,5],s:'KT-01, KT-03, KT-06; KC.03, KC.09; N-03, N-07'},
+ r12:{r:[29.1,32.2,0,5.8],q:[3,4,5],s:'KT-01, KT-03, KT-06; KC.03, KC.09; N-03, N-09'},
  r13:{r:[-13.4,-1.1,0,5.8],q:[13,15],s:'Ba ảnh phối cảnh'}
 };
 for(const k in PARTS)if(/^r\d/.test(k)){const i=+k.slice(1);Object.assign(PARTS[k],{n:ROOMS[i][0],room:i,t:(ROOMS[i][3]+' m². '+ROOMS[i][4])})}
