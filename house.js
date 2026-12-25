@@ -1,5 +1,5 @@
 // Dựng hình ngôi nhà. Mọi kích thước là mét, theo hệ x, y, z trong data.js.
-const LAYERS={roof:'Mái ngói, mái kính',slab:'Sàn mái bê tông',ceil:'Trần thạch cao',wall:'Tường',door:'Cửa',furn:'Nội thất',struct:'Cột, dầm, móng',floor:'Nền nhà',water:'Ống nước, bồn, bể',yard:'Cổng, mái xe, sân trước (theo ảnh)',ground:'Mặt đất'};
+const LAYERS={roof:'Mái ngói, mái kính',slab:'Sàn mái bê tông',ceil:'Trần thạch cao',wall:'Tường',door:'Cửa',furn:'Nội thất',struct:'Cột, dầm, móng',floor:'Nền nhà',water:'Ống nước, bồn, bể',check:'Dấu kiểm tra trước khi đổ bê tông',yard:'Cổng, mái xe, sân trước (theo ảnh)',ground:'Mặt đất'};
 function buildHouse(roofVer,clip){
  const G={},root=new THREE.Group();for(const k in LAYERS){G[k]=new THREE.Group();root.add(G[k])}
  const cache={};
@@ -134,10 +134,13 @@ function buildHouse(roofVer,clip){
  const tp={1:['C1',3,3],2:['C2',4.15,4.15],3:['C4',5.5,5.5],4:['C2',4.15,4.15],5:['C2',4.15,4.15],6:['C5 / C8',5.35,6.65],7:['C6 / C8',6.13,6.65],8:['C7',4.63,4.63],9:['C3',4.15,4.15]};
  for(const k in tp){const x=GRID[k];col(tp[k][0],x,0,tp[k][1]);col(tp[k][0],x,5.8,tp[k][2]);const[l,r,n]=k==1?[.6,.6,'M3']:k==9?[.4,1,'M2']:[.9,.9,'M1'];foot(x,0,l,r,n);foot(x,1,l,r,n)}
  const red=M('#d5382a');for(const y of[0,5.8])box('struct',31-e,31.2+e,y-.1-e,y+.1+e,-.5,zt(31.2)-.2,red,['Cột chỉ có trên kiến trúc','Bộ KC không có cột và móng này','KT-01, KT-03; KC.03']);
- const D=(x1,x2,y1,y2,h,n)=>box('struct',x1+e,x2-e,y1+e,y2-e,-.05-h,-.05,conc,[`Dầm móng ${n}`,`Cao ${h*1000} mm, mặt trên −0,05`,'KC.09, KC.10']);
+ const beams=[],arc=(l,cx,cy,g,z1,z2,m,i)=>{const s=new THREE.Shape();s.absarc(cx,cy,.5+g,Math.PI/2,Math.PI,false);s.absarc(cx,cy,.3-g,Math.PI,Math.PI/2,true);s.closePath();return flat(l,s,z1,z2,m,i)};
+ // góc dầm bo cong: D-4 quay về trục A, D-11 quay về trục B
+ const bow=(cx,cy,h,n)=>{const i=[`Dầm móng ${n}`,`Đoạn bo cong, cao ${h*1000} mm, mặt trên −0,05`,'KC.09, KC.10'];if(n=='D-4')return arc('struct',cx,cy,-e,-.05-h,-.05,conc,i);const s=new THREE.Shape();s.absarc(cx,cy,.5-e,Math.PI,1.5*Math.PI,false);s.absarc(cx,cy,.3+e,1.5*Math.PI,Math.PI,true);s.closePath();flat('struct',s,-.05-h,-.05,conc,i)};
+ const D=(x1,x2,y1,y2,h,n)=>beams.push([x1,x2,y1,y2,h])&&box('struct',x1+e,x2-e,y1+e,y2-e,-.05-h,-.05,conc,[`Dầm móng ${n}`,`Cao ${h*1000} mm, mặt trên −0,05`,'KC.09, KC.10']);
  D(-.6,29.2,5.7,5.9,.35,'D-1');D(-.1,29.2,-.1,.1,.35,'D-2');
- D(3.1,3.3,.1,5.7,.4,'D-3');D(7.8,8,.1,5.7,.4,'D-10');D(11.75,11.95,.1,5.7,.4,'D-9');for(const x of[15.4,19.25,22.65])D(x-.1,x+.1,.1,5.7,.4,'D-8');D(27.5,27.7,.1,5.7,.4,'D-7');D(29,29.2,2.7,5.7,.35,'D-5');D(-.1,.1,.1,2.7,.4,'D-4');D(.1,3.1,2.6,2.8,.4,'D-4');
- D(11.95,15.3,4,4.2,.35,'D-11');D(13.93,14.08,4.2,5.7,.35,'D-12');D(15.5,22.55,1.28,1.48,.35,'D-13');D(22.75,27.5,1.08,1.28,.35,'D-15');D(22.75,29,2.63,2.83,.35,'D-6');D(24.4,24.55,1.28,2.63,.35,'D-14');
+ D(3.1,3.3,.1,5.7,.4,'D-3');D(7.8,8,.1,5.7,.4,'D-10');D(11.75,11.95,.1,5.7,.4,'D-9');for(const x of[15.4,19.25,22.65])D(x-.1,x+.1,.1,5.7,.4,'D-8');D(27.5,27.7,.1,5.7,.4,'D-7');D(29,29.2,2.7,5.7,.35,'D-5');D(-.1,.1,.1,2.3,.4,'D-4');D(.4,3.1,2.6,2.8,.4,'D-4');bow(.4,2.3,.4,'D-4');
+ D(12.25,15.3,4,4.2,.35,'D-11');bow(12.25,4.5,.35,'D-11');D(13.93,14.08,4.2,5.7,.35,'D-12');D(15.5,22.55,1.28,1.48,.35,'D-13');D(22.75,24.55,1.05,1.45,.35,'D-15');D(24.55,27.5,1.05,1.25,.35,'D-15');D(22.75,29,2.63,2.83,.35,'D-6');D(24.4,24.55,1.45,2.63,.35,'D-14');
  const B=(x1,x2,y1,y2,h,n)=>box('struct',x1+e,x2-e,y1+e,y2-e,3.85-h,3.845,conc,[`Dầm sàn mái ${n}`,`200 × ${h*1000}, mặt trên +3,85`,'KC.14, KC.15']);
  B(3.1,29.2,5.7,5.9,.35,'DM-5');B(3.1,29.2,-.1,.1,.35,'DM-5');[[3.2,1],[7.9,2],[11.85,3],[15.4,3],[19.25,3],[22.65,2],[27.6,3],[29.1,4]].forEach(([x,n])=>B(x-.1,x+.1,.1,5.7,.4,'DM-'+n));B(11.95,15.3,4,4.2,.35,'DM-6');B(19.35,22.55,5.1,5.3,.35,'DM-7');
 
@@ -154,6 +157,18 @@ function buildHouse(roofVer,clip){
  i=['Ống cấp nước lạnh','D25 đến D50','N-01, N-02'];pipe([[8.45,3.7,3.95],[8.45,3.9,3.95],[11.65,3.9,3.95],[11.65,5.6,3.95],[11.65,5.6,.5],[14.7,5.6,.5]],.022,cold,i);pipe([[11.65,4.5,3.95],[23.9,4.5,3.95],[23.9,1.25,3.95],[23.9,1.25,3.4],[27.35,1.3,3.4],[27.35,1.3,.6]],.018,cold,i);pipe([[11.65,5.6,.5],[11.0,5.6,.5],[11.0,5.6,3.6],[10.2,5.6,3.6],[10.2,.15,3.6],[10.2,.15,.6]],.014,cold,i);
  i=['Bể tự hoại','Đo từ nét vẽ N-03, sâu khoảng 1,8 m','N-03, N-07'];const tk=M('#8b8f8c',{transparent:true,opacity:.55});box('water',29.87,31.83,1.2,3.61,-2.1,-.32,tk,i);box('water',29.87,30.78,.22,1.08,-1.3,-.32,tk,['Hố ga','Đo từ nét vẽ','N-03']);
  for(const[x,y]of[[13.45,4.1],[15.4,2.5],[19.25,2.5]]){const g=new THREE.TorusGeometry(.17,.035,10,28);if(y==2.5)g.rotateY(Y);g.translate(x+(y==2.5?-.13:0),zs(sx-x+(y>3?y-2.5:0)),-y+(y==2.5?0:.13));add('water',g,red,['Ống đụng dầm móng','Xem điểm 4','N-03, KC.09'])}
+
+ // ---- DẤU KIỂM TRA TRƯỚC KHI ĐỔ BÊ TÔNG (xem site.js)
+ const marks=CHECK.map(()=>new THREE.MeshLambertMaterial({color:'#ffb400',emissive:'#7a5200',transparent:true,opacity:.6,depthWrite:false,side:THREE.DoubleSide,clippingPlanes:clip}));marks.forEach(m=>m.color.convertSRGBToLinear());
+ {const g=.03,tag=(k,m)=>{m.userData.k=k;m.castShadow=false;return m},mk=(k,x1,x2,y1,y2,z1,z2)=>tag(k,box('check',x1,x2,y1,y2,z1,z2,marks[k])),bm=(k,x1,x2,y1,y2,h)=>mk(k,x1-g,x2+g,y1-g,y2+g,-.05-h-g,-.05+g);
+  bm(0,-.1,.1,.1,2.3,.4);bm(0,.4,3.1,2.6,2.8,.4);tag(0,arc('check',.4,2.3,g,-.45-g,-.05+g,marks[0]));
+  bm(1,-.6,-.1,5.7,5.9,.35);bm(2,.13,.85,5.7,5.9,.35);
+  // dầm phụ gác lên dầm chính: x, y chỗ giao; dầm chính chạy theo trục nào
+  for(const[x,y,a]of[[3.2,2.7,'y'],[11.85,4.1,'y'],[15.4,4.1,'y'],[15.4,1.38,'y'],[19.25,1.38,'y'],[22.65,1.38,'y'],[22.65,2.73,'y'],[27.6,1.15,'y'],[27.6,2.73,'y'],[14,4.1,'x'],[14,5.8,'x'],[24.47,2.73,'x'],[24.47,1.15,'x']]){const p=a=='y'?[.1,.4]:[.4,.1];bm(3,x-p[0],x+p[0],y-p[1],y+p[1],a=='y'?.4:.35)}
+  for(let n=1;n<10;n++)for(const y of[0,5.8])bm(4,GRID[n]-.13,GRID[n]+.13,y-.13,y+.13,.42);
+  for(const b of beams)bm(5,...b);
+  for(const[x,y,a]of[[13.45,4.1,'x'],[15.4,2.5,'y'],[19.25,2.5,'y'],[22.65,2.5,'y'],[27.6,2.5,'y'],[29.1,2.5,'y'],...[0,3.2,7.9,11.85,15.4,19.25,22.65,27.6].map(x=>[x,.95,'y'])]){if(x==29.1)continue;const p=a=='y'?[.12,.2]:[.2,.12];mk(6,x-p[0],x+p[0],y-p[1],y+p[1],-.62,0)}
+  mk(7,29.87-g,31.83+g,1.2-g,3.61+g,-2.13,-.29)}
 
  // ---- NỘI THẤT
  const f=(x1,x2,y1,y2,z1,z2,m,n)=>box('furn',x1,x2,y1,y2,z1,z2,m,n?[n,'Vị trí theo KT-01, chiều cao giả định','KT-01']:0);
@@ -197,5 +212,5 @@ function buildHouse(roofVer,clip){
  const bush=(x,y,z,rr)=>{const g=new THREE.IcosahedronGeometry(rr,1);g.translate(x,z,-y);add('yard',g,leafc)};bush(-13.2,.5,.05,.3);bush(-13.2,.95,-.05,.26);bush(-13.2,1.4,.0,.22);bush(-13.2,1.75,.75,.24);box('yard',-13.22,-13.18,1.73,1.77,-.34,.7,dark);bush(-.45,.45,.0,.3);bush(-12.3,5.35,0,.3)}
  // ---- ĐẤT
  const gm=new THREE.MeshLambertMaterial({color:'#b9c7a6',transparent:true,opacity:1,side:THREE.DoubleSide});{const s=path(new THREE.Shape(),rect(-160,190,-160,160));s.holes.push(path(new THREE.Path(),rect(-.1,32.2,-.1,5.9)));const g=new THREE.ShapeGeometry(s);g.rotateX(-Math.PI/2);g.translate(0,-.5,0);const k=new THREE.Mesh(g,gm);k.receiveShadow=true;G.ground.add(k);G.ground.userData.m=gm}
- return{root,G,zt,T,mats:{wall,inn,greyW,floor:[stone,wd,wet,yard,st]}};
+ return{root,G,zt,T,marks,mats:{wall,inn,greyW,floor:[stone,wd,wet,yard,st]}};
 }
