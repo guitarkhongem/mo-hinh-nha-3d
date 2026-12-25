@@ -11,13 +11,15 @@
   <canvas id="cv" aria-label="Mô hình 3D ngôi nhà. Kéo để xoay, cuộn để phóng to."></canvas>
   <div id="tags"></div>
   <header><h1>Nhà một tầng</h1><p id="hint">Đang tải mô hình…</p></header>
+  <button id="full" aria-controls="side" aria-expanded="true">Ẩn bảng</button>
   <div id="info" hidden></div>
   <div id="pad" hidden>
     <button data-k="w" aria-label="Đi tới">↑</button><button data-k="a" aria-label="Sang trái">←</button><button data-k="s" aria-label="Lùi">↓</button><button data-k="d" aria-label="Sang phải">→</button>
   </div>
   <nav id="views" class="scroll" aria-label="Góc xem"></nav>
 </main>
-<aside>
+<div id="grip" role="separator" tabindex="0" aria-label="Kéo để đổi cỡ bảng bên" aria-controls="side"></div>
+<aside id="side">
   <div id="tabs" role="tablist"></div>
   <section id="t-part"></section>
   <section id="t-ask" hidden></section>
