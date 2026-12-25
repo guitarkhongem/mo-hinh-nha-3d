@@ -83,3 +83,9 @@ a{color:var(--act)}
 #photo footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:10px 14px}#photo p{margin:0;font-size:15px;flex:1 1 220px}#photo footer div{display:flex;gap:8px}
 .q.c>div{padding-left:0}.c h4 small{font-weight:400;color:var(--mute)}
 .bv{grid-template-columns:minmax(0,1fr)}.bv button{background:#fff;color:#14242f}.bv img,.ph.bv button:first-child img{aspect-ratio:auto;height:auto}.bv span{border-top:1px solid #d5dfe4;background:#eef5f8}
+.src{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:12px 0}.src>span{display:block;color:var(--mute);font-size:14px}.src>div{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.src p{margin:8px 0 0;color:var(--mute);font-size:14px}
+.src button{padding:8px 12px;font-weight:600;color:var(--act);border-color:var(--act)}.src .ss{background:#ffe27a;color:#1d1500;border-color:#1d1500}
+#info .src{border:0;padding:0;margin:8px 0 0}#info .src button{margin:0}
+#mk{grid-area:1/1;pointer-events:none;fill:#ffd21a;fill-opacity:.42;stroke:#d95a00;mix-blend-mode:multiply}#photo .v{position:relative}
+#photo.tai .v::after{content:"Đang tải bản vẽ…";grid-area:1/1}#photo footer div{flex-wrap:wrap}#photo footer button{padding:8px 10px}
+@media(max-width:480px){#photo [data-m],#photo [data-w]{flex:1 1 45%}}
