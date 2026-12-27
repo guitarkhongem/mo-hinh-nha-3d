@@ -1,13 +1,13 @@
 // Dựng hình ngôi nhà. Mọi kích thước là mét, theo hệ x, y, z trong data.js.
-const LAYERS={roof:'Mái ngói, mái kính',slab:'Sàn mái bê tông',ceil:'Trần thạch cao',wall:'Tường',door:'Cửa',furn:'Nội thất',struct:'Cột, dầm, móng',floor:'Nền nhà',water:'Ống nước, bồn, bể',check:'Dấu kiểm tra trước khi đổ bê tông',yard:'Cổng, mái xe, sân trước (theo ảnh)',ground:'Mặt đất'};
+const LAYERS={roof:'Mái ngói, mái kính',slab:'Sàn mái bê tông',ceil:'Trần thạch cao',lamp:'Đèn, quạt, công tắc',wall:'Tường',door:'Cửa',furn:'Nội thất',struct:'Cột, dầm, móng',floor:'Nền nhà',water:'Ống nước, bồn, bể',check:'Dấu kiểm tra trước khi đổ bê tông',yard:'Cổng, mái xe, sân trước (theo ảnh)',ground:'Mặt đất'};
 function buildHouse(roofVer,clip){
- const G={},root=new THREE.Group();for(const k in LAYERS){G[k]=new THREE.Group();root.add(G[k])}
+ SANG.init();const G={},root=new THREE.Group();for(const k in LAYERS){G[k]=new THREE.Group();root.add(G[k])}
  const cache={};
  const M=(c,o={})=>{const key=c+JSON.stringify(o);if(cache[key])return cache[key];
   const m=new THREE.MeshLambertMaterial({color:c,side:THREE.DoubleSide,clippingPlanes:clip,clipShadows:true,...o});m.color.convertSRGBToLinear();
   // mặt trong của khối bị cắt tô màu đậm để nhìn ra phần vật liệu bị cắt
-  if(!o.transparent&&!o.map)cap(m);return cache[key]=m};
- const cap=m=>{m.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <dithering_fragment>','#include <dithering_fragment>\nif(!gl_FrontFacing&&opacity>0.9) gl_FragColor=vec4(0.27,0.30,0.33,1.0);')};return m};
+  if(!o.transparent&&!o.map)cap(m);else m.onBeforeCompile=s=>SANG.inject(s);return cache[key]=m};
+ const cap=m=>{m.onBeforeCompile=s=>{SANG.inject(s);s.fragmentShader=s.fragmentShader.replace('#include <dithering_fragment>','#include <dithering_fragment>\nif(!gl_FrontFacing&&opacity>0.9) gl_FragColor=vec4(0.27,0.30,0.33,1.0);')};return m};
  // vật liệu hoàn thiện, xem vatlieu.js. k: khóa trong VLIEU; van: vân bề mặt; đổ vân theo mét thật
  const V_={},vm=(k,van=VLIEU[k].van)=>{const id=k+'/'+van;if(V_[id])return V_[id];const d=VAN(van),t=new THREE.CanvasTexture(d.c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1/d.w,1/d.h);t.encoding=THREE.sRGBEncoding;t.anisotropy=8;
   const m=cap(new THREE.MeshLambertMaterial({color:'#ffffff',map:t,side:THREE.DoubleSide,clippingPlanes:clip,clipShadows:true}));m.userData={vl:k,uv:1};return V_[id]=m},
@@ -107,16 +107,28 @@ function buildHouse(roofVer,clip){
  const ce=vc('tran'),nn=vm('nano'),C=(x1,x2,y1,y2,z,m=ce)=>box('ceil',x1,x2,y1,y2,z,z+.012,m,['Trần '+(m==ce?'thạch cao':m==nn?'nhựa phẳng, chống ẩm':'lam sóng'),`Cao +${z.toFixed(2).replace('.',',')}`,'KT-17']);
  C(.1,3.1,.1,2.6,2.8,vm('lamsong'));C(7.9,11.775,.1,5.7,3.3);C(11.925,13.925,4.15,5.7,2.8,nn);C(14.075,15.325,4.1,5.7,3.3);C(15.475,19.175,1.45,5.7,3.3);C(19.325,22.575,1.45,5.15,3.3);C(22.725,29,2.8,5.7,3.3);C(22.725,24.4,1.45,2.8,3.3);C(24.55,27.5,1.25,2.65,2.8,nn);C(15.325,26.55,.1,1.3,3.3);
  // phòng khách: ô giật cấp 2,9 × 3,6 m lên +3,45, đèn hắt quanh mép
- const lit=vc('den','#fff1cf',{emissive:'#ffdf9e'}),glow=vc('den','#ffffff',{emissive:'#fff0cc'});
+ const rim=vc('den','#f7f7f4');
  {const I=['Trần giật cấp phòng khách','Trần +3,30, ô giữa 2,9 × 3,6 m ở +3,45','KT-17'],s=path(new THREE.Shape(),rect(3.3,7.9,.1,5.7));s.holes.push(path(new THREE.Path(),rect(4.1,7,1.3,4.9)));flat('ceil',s,3.3,3.312,ce,I);box('ceil',3.95,7.15,1.15,5.05,3.45,3.462,ce,I);
- for(const[a,b,c,d]of[[3.95,3.96,1.15,5.05],[7.14,7.15,1.15,5.05],[3.95,7.15,1.15,1.16],[3.95,7.15,5.04,5.05]])box('ceil',a,b,c,d,3.312,3.45,lit,['Đèn hắt trần','Dải đèn quanh ô giật cấp','KT-17'])}
- // 60 đèn âm trần theo KT-17
- {const DL=[],L=(xs,ys,z=3.3)=>xs.forEach(x=>ys.forEach(y=>DL.push([x,y,z])));L([.7,2.5],[.7,2],2.8);L([3.7,7.4],[.9,2.37,3.835,5.3]);L([4.93,6.17],[.9,5.3]);L([9,10.6],[.9,2.37,3.835,5.3]);L([12.925],[4.925],2.8);L([14.7],[4.95]);L([15.875,17.325],[2.25,3.775,5.3]);L([18.775],[2.25,3.775]);L([19.725],[2.25,3.5,4.75]);L([20.95,22.175],[2.25,4.75]);L([23.86,25.4,26.9,28.4],[3.4,5.1]);L([23.86],[2.125]);L([25.525,27],[1.95],2.8);L([15.7,17.2,18.7,20.2,21.7,23.2,24.7,26.2],[.7]);
- const rim=vc('den','#f7f7f4');for(const[x,y,z]of DL)for(const[r,h,m]of[[.055,.006,rim],[.042,.009,glow]]){const g=new THREE.CylinderGeometry(r,r,h,16);g.translate(x,z-h/2,-y);add('ceil',g,m,['Đèn âm trần','Vị trí theo KT-17, công suất 9 W','KT-17, Đ-07'])}
- // quạt trần kèm đèn
- for(const[x,y,z]of[[5.55,3.1,3.45],[9.85,4.57,3.3]]){const I=['Quạt trần kèm đèn','Vị trí theo KT-17, kiểu dáng giả định','KT-17'],cy=(r,a,b,m)=>{const g=new THREE.CylinderGeometry(r,r,b-a,20);g.translate(x,(a+b)/2,-y);add('ceil',g,m,I)};cy(.012,z-.3,z,dark);cy(.06,z-.03,z,dark);cy(.1,z-.42,z-.3,dark);cy(.09,z-.47,z-.42,glow);
-  for(let k=0;k<3;k++){const g=new THREE.BoxGeometry(.55,.012,.13);g.translate(.36,0,0);g.rotateX(.12);g.rotateY(k*2.0944+.5);g.translate(x,z-.36,-y);add('ceil',g,vm('den','vango'),I)}}
- for(const[x,y1,y2]of[[13.2,3.93,4],[13.6,.125,.2]]){const I=['Đèn tường sân trong','Vị trí theo KT-17, kiểu dáng và độ cao giả định','KT-17'];box('wall',x-.05,x+.05,y1,y2,1.9,2.1,dark,I);box('wall',x-.035,x+.035,y1,y2,2.1,2.105,glow,I);box('wall',x-.035,x+.035,y1,y2,1.895,1.9,glow,I)}}
+}
+ // đèn, thiết bị, công tắc: xem den.js. Mỗi nhóm một vật liệu để bật tắt riêng
+ const glow={};for(const k in DEN)glow[k]=vc('den','#e9ebea');
+ for(const k in DEN){const d=DEN[k],i=[DENT[d.t]+' · nhóm '+d.so,ROOMS[d.p][0]+': '+d.n.toLowerCase(),d.t=='roi'||d.t=='day'?'Đ-01, KT-17':'Đ-01, KT-17'],g=glow[k],W=(m,l='lamp',q)=>{m.userData.den=k;return m};
+  const cy=(x,y,r,a,b,m)=>{const q=new THREE.CylinderGeometry(r,r,b-a,18);q.translate(x,(a+b)/2,-y);return W(add('lamp',q,m,i))},bx=(...p)=>W(box('lamp',...p,i));
+  d.v.forEach(([x,y],n)=>{const z=d.z||3.3,h=d.h||[0,0],hx=h[n*2]??h[0],hy=h[n*2+1]??h[1];
+   if(d.t=='roi'){cy(x,y,.055,z-.006,z,rim);cy(x,y,.042,z-.009,z,g)}
+   else if(d.t=='chum'){cy(x,y,.012,z-.3,z,dark);cy(x,y,.06,z-.03,z,dark);cy(x,y,.1,z-.42,z-.3,dark);cy(x,y,.07,z-.46,z-.42,g);
+    for(let q=0;q<5;q++){const a=q*1.2566;cy(x+.2*Math.cos(a),y+.2*Math.sin(a),.045,z-.5,z-.41,g);const e=new THREE.BoxGeometry(.2,.014,.014);e.translate(.1,0,0);e.rotateY(a);e.translate(x,z-.4,-y);W(add('lamp',e,dark,i))}
+    for(let q=0;q<3;q++){const e=new THREE.BoxGeometry(.55,.012,.13);e.translate(.36,0,0);e.rotateX(.12);e.rotateY(q*2.0944+.5);e.translate(x,z-.36,-y);W(add('lamp',e,vm('den','vango'),i))}}
+   else if(d.t=='tuong'){const w=hx?.04:.06,v=hx?.06:.04,X=x+hx*.04,Y=y+hy*.04;bx(X-w,X+w,Y-v,Y+v,1.7,1.9,dark);bx(X-w*.7,X+w*.7,Y-v*.7,Y+v*.7,1.9,1.906,g);bx(X-w*.7,X+w*.7,Y-v*.7,Y+v*.7,1.694,1.7,g)}
+   else if(d.t=='guong'){bx(x-.25,x+.25,Math.min(y,y+hy*.05),Math.max(y,y+hy*.05),1.79,1.81,dark);for(const q of[-.17,0,.17]){const e=new THREE.CylinderGeometry(.03,.045,.09,14);e.translate(x+q,1.755,-(y+hy*.07));W(add('lamp',e,g,i))}}
+   else if(d.t=='suoi'){bx(x-.15,x+.15,y-.15,y+.15,z-.02,z,rim);for(const q of[-.07,.07])for(const r of[-.07,.07])cy(x+q,y+r,.055,z-.05,z-.02,g)}
+   else if(d.t=='quat'){bx(x-.15,x+.15,y-.15,y+.15,z-.015,z,rim);for(let q=0;q<5;q++)bx(x-.12,x+.12,y-.11+q*.05,y-.09+q*.05,z-.02,z-.014,dark)}});
+  if(d.t=='day')for(const[a,b,c,e]of[[3.95,3.965,1.15,5.05],[7.135,7.15,1.15,5.05],[3.95,7.15,1.15,1.165],[3.95,7.15,5.035,5.05]])bx(a,b,c,e,3.312,3.45,g)}
+ for(const k in CONGTAC){const[n,[x,y],[hx,hy]]=CONGTAC[k],G=Object.keys(DEN).filter(q=>DEN[q].ct.includes(k)),w=.04+.02*G.length,i=['Công tắc '+k,n+'. Nhóm '+G.map(q=>DEN[q].so).join(', ')+', cao +1,30','Đ-01'],m=vc('den','#fbfbfa');
+  const e=(d,u,v,z1,z2,q)=>{const r=hx?box('lamp',Math.min(x,x+hx*d),Math.max(x,x+hx*d),y+u,y+v,z1,z2,q,i):box('lamp',x+u,x+v,Math.min(y,y+hy*d),Math.max(y,y+hy*d),z1,z2,q,i);r.userData.ct=k};
+  e(.01,-w,w,1.255,1.345,m);G.forEach((q,j)=>e(.015,-w+.012+j*(2*w-.024)/G.length+.003,-w+.012+(j+1)*(2*w-.024)/G.length-.003,1.27,1.33,rim))}
+ // bật tắt: màu mặt đèn đổi theo nhóm
+ const den=(bat,mau,dem)=>{for(const k in glow){const o=bat.has(k),t=DEN[k].t;glow[k].emissive.set(!o||t=='quat'?'#000000':t=='suoi'?'#ff6a2a':mau).convertSRGBToLinear();glow[k].emissiveIntensity=t=='day'?.9:1.2}SANG.set(bat,mau,dem?1:.3)};
 
  // ---- NỀN
  const fl=(x1,x2,y1,y2,z,m,i,ox=0,oy=0)=>uv(box('floor',x1,x2,y1,y2,z-.12,z,m,i).geometry,ox,oy);
@@ -234,7 +246,7 @@ function buildHouse(roofVer,clip){
  const lv=(x,y,s)=>{const i=['Tủ chậu Viglacera CB70','Chậu 610 × 460 mm, tủ 525 × 420 × 400 mm','KT-15, KT-16'],b=(w,d1,d2,z1,z2,m,n=i)=>box('furn',x-w/2,x+w/2,Math.min(y+s*d1,y+s*d2),Math.max(y+s*d1,y+s*d2),z1,z2,m,n);
   b(.525,.005,.425,.3,.7,tu);b(.61,.005,.465,.7,.8,su);b(.006,.425,.428,.32,.69,M('#2b2d30'));
   const g=new THREE.CylinderGeometry(.19,.19,.004,28);g.scale(1.15,1,.8);g.translate(x,.8015,-(y+s*.25));add('furn',g,M('#d3d8d8'),i);
-  const n=['Gương','600 × 800 mm, giả định','KT-15, KT-16'];b(.6,.004,.02,1.1,1.9,M('#bfd0d6'),n);b(.62,.002,.012,1.09,1.91,dark,n);
+  const n=['Gương','600 × 700 mm, giả định','KT-15, KT-16'];b(.6,.004,.02,1,1.7,M('#bfd0d6'),n);b(.62,.002,.012,.99,1.71,dark,n);
   const q=y+s*.07;cyl(x,q,.016,.8,.96,inox);b(.024,.07,.2,.935,.958,inox,['Vòi chậu','Kiểu dáng giả định',''])};
  // sen tắm, bình nóng lạnh
  const sen=(x,y,s,hx)=>{const i=['Sen tắm','Kiểu dáng, vị trí giả định','KT-15, KT-16'],a=(...p)=>box('furn',...p,inox,i),y2=d=>[Math.min(y,y+s*d),Math.max(y,y+s*d)];a(x-.012,x+.012,...[y+s*.05-.012,y+s*.05+.012],.95,2);a(x-.12,x+.12,...y2(.07),.93,.98);a(x-.01,x+.01,...y2(.32),1.98,2);{const g=new THREE.CylinderGeometry(.1,.1,.012,24);g.translate(x,1.97,-(y+s*.32));add('furn',g,inox,i)}
@@ -272,5 +284,5 @@ function buildHouse(roofVer,clip){
  const bush=(x,y,z,rr)=>{const g=new THREE.IcosahedronGeometry(rr,1);g.translate(x,z,-y);add('yard',g,leafc)};bush(-13.2,.5,.05,.3);bush(-13.2,.95,-.05,.26);bush(-13.2,1.4,.0,.22);bush(-13.2,1.75,.75,.24);box('yard',-13.22,-13.18,1.73,1.77,-.34,.7,dark);bush(-.45,.45,.0,.3);bush(-12.3,5.35,0,.3)}
  // ---- ĐẤT
  const gm=new THREE.MeshLambertMaterial({color:'#b9c7a6',transparent:true,opacity:1,side:THREE.DoubleSide});{const s=path(new THREE.Shape(),rect(-160,190,-160,160));s.holes.push(path(new THREE.Path(),rect(-.1,32.2,-.1,5.9)));const g=new THREE.ShapeGeometry(s);g.rotateX(-Math.PI/2);g.translate(0,-.5,0);const k=new THREE.Mesh(g,gm);k.receiveShadow=true;G.ground.add(k);G.ground.userData.m=gm}
- return{root,G,zt,T,marks,mats:{duc:[wall,inn,greyW,...['wcvach/wcvach','kimsa/kimsa','datuong/datuong','the/the','gachsanh/xanh'].map(k=>V_[k])]}};
+ return{root,G,zt,T,marks,den,mats:{duc:[wall,inn,greyW,...['wcvach/wcvach','kimsa/kimsa','datuong/datuong','the/the','gachsanh/xanh'].map(k=>V_[k])]}};
 }
