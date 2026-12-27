@@ -6,7 +6,7 @@ F01:{so:1,p:0,n:'Đèn tường lối vào',t:'tuong',v:[[1.366,2.8]],h:[0,1],ct
 F02:{so:2,p:2,n:'Đèn rọi phía trục B',t:'roi',v:[[3.7,5.3],[3.7,3.835],[4.93,5.3],[6.17,5.3],[7.4,5.3],[7.4,3.835]],ct:['S01']},
 F03:{so:3,p:2,n:'Đèn rọi phía trục A',t:'roi',v:[[3.7,2.37],[3.7,.9],[4.93,.9],[6.17,.9],[7.4,2.37],[7.4,.9]],ct:['S01']},
 F04:{so:4,p:2,n:'Đèn chùm kèm quạt trần',t:'chum',v:[[5.55,3.1]],z:3.45,ct:['S02']},
-F05:{so:5,p:2,n:'Đèn LED hắt quanh ô trần',t:'day',v:[[4.1,1.3],[5.55,1.3],[7,1.3],[7,3.1],[7,4.9],[5.55,4.9],[4.1,4.9],[4.1,3.1]],ct:['S02'],lu:'Đ-01 vẽ nét đứt quanh ô trần giật cấp, không ghi công suất.'},
+F05:{so:5,p:2,n:'Đèn LED hắt quanh ô trần',t:'day',v:[[4.1,1.3],[5.55,1.3],[7,1.3],[7,3.1],[7,4.9],[5.55,4.9],[4.1,4.9],[4.1,3.1]],ct:['S02'],lu:'Đ-01 vẽ hai nét đứt quanh ô trần giật cấp, không ghi công suất.'},
 F06:{so:6,p:1,n:'Đèn rọi phòng thờ',t:'roi',v:[[.7,.7],[.7,2],[2.5,.7],[2.5,2]],z:2.8,ct:['S02']},
 F07:{so:7,p:3,n:'Đèn rọi bếp, bàn ăn',t:'roi',v:[[9,.9],[9,2.37],[9,3.835],[9,5.3],[10.6,.9],[10.6,2.37],[10.6,3.835],[10.6,5.3]],ct:['S03']},
 F08:{so:8,p:3,n:'Đèn chùm bàn ăn kèm quạt trần',t:'chum',v:[[9.85,4.57]],z:3.3,ct:['S03']},
@@ -41,12 +41,7 @@ const CANH={khach:['Đón khách',['F01','F02','F03','F07','F08','F09','F19']],l
 const MAUDEN={trang:['Trắng','#d9ebff'],trung:['Trung tính','#fff0d2'],am:['Ấm','#ffd095']};
 const DENLECH=[
  'Cao độ đèn theo trần ở KT-17: đa số phòng +3,30, ô giữa phòng khách +3,45, phòng thờ và WC +2,80.',
- 'Màu ánh sáng: tờ Đ-01 ghi đèn rọi 9 W ánh sáng trắng, nên mô hình để trắng.',
- 'Đèn chùm: Đ-01 vẽ 2 bộ, bảng Đ-07 chỉ ghi 1 đèn chùm và 1 đèn ốp trần.',
- 'Đèn tường: Đ-01 vẽ 4 cái loại 26 W, bảng Đ-07 chỉ ghi 2 cái loại 12 W.',
- 'Đèn gương: Đ-01 vẽ 2 bộ, bảng Đ-07 không có.',
- 'Đèn LED dây: Đ-07 ghi 25 m, một vòng quanh ô trần phòng khách chỉ khoảng 13 m. Chưa rõ phần còn lại ở đâu.',
- 'Công tắc cạnh giường phòng hai giường: vẽ hai phím nhưng chỉ ghi số 16.'];
+ 'Màu ánh sáng: tờ Đ-01 ghi đèn rọi 9 W ánh sáng trắng, nên mô hình để trắng.'];
 // ánh sáng: tính ngay trên từng mặt, theo từng phòng để đèn không xuyên tường. Minh họa, không phải tính độ rọi.
 const SANG=(()=>{
  // khu [x1,x2,y1,y2,trần], cùng số n thì dùng chung nhóm đèn

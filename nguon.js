@@ -5,7 +5,7 @@ const TO={
 'KT-01':'Mặt bằng tầng 1','KT-02':'Mặt bằng mái','KT-03':'Mặt bằng tường xây tầng 1','KT-04':'Mặt bằng tường xây mái','KT-05':'Mặt đứng trục B-A','KT-06':'Mặt đứng trục 1-10','KT-07':'Mặt đứng trục 10-1','KT-08':'Các lớp cấu tạo','KT-09':'Mặt cắt 1-1','KT-10':'Mặt cắt','KT-11':'Mặt cắt','KT-12':'Mặt cắt 4-4','KT-13':'Chi tiết mái kính','KT-14':'Chi tiết sảnh','KT-15':'Chi tiết WC 01','KT-16':'Chi tiết WC 02','KT-17':'Mặt bằng trần, đèn','KT-18':'Mặt bằng lát sàn','KT-19':'Mặt bằng chi tiết cửa','KT-20':'Cửa D1, D2','KT-21':'Cửa D3, DW1','KT-22':'Cửa D4','KT-23':'Cửa sổ S1, SW1','KT-24':'Cửa sổ S2',
 'KC.01':'Chỉ dẫn chung về kết cấu','KC.02':'Các chi tiết điển hình','KC.03':'Mặt bằng bố trí móng','KC.04':'Chi tiết móng','KC.05':'Mặt bằng định vị cột, ghi chú','KC.06':'Cột C1, C2, C3','KC.07':'Cột C4 đến C8','KC.08':'Bảng thép cột','KC.09':'Mặt bằng dầm móng, móng tường','KC.10':'Dầm móng D-1 đến D-7','KC.11':'Dầm móng D-8 đến D-15','KC.12':'Bảng thép dầm móng','KC.13':'Bảng thép dầm móng, bổ trụ','KC.14':'Mặt bằng dầm sàn mái','KC.15':'Dầm DM-1 đến DM-7','KC.16':'Bảng thép dầm mái','KC.17':'Thép sàn mái, lớp dưới','KC.18':'Thép sàn mái, lớp trên','KC.19':'Bảng thép sàn mái','KC.20':'Mặt bằng bố trí mái, giằng','KC.21':'Giằng, bảng thép mái',
 'N-01':'Cấp nước tầng 1','N-02':'Cấp nước tầng mái','N-03':'Thoát nước tầng 1','N-04':'Thoát nước tầng mái','N-05':'Sơ đồ cấp thoát nước tổng thể','N-09':'Chi tiết bể tự hoại','N-10':'Thống kê vật tư nước','Đ-01':'Mặt bằng chiếu sáng','Đ-02':'Mặt bằng ổ cắm','Đ-03':'Sơ đồ nguyên lý cấp điện','Đ-07':'Bảng thống kê vật tư điện'};
-const QK=[1,2,3,4,5,6,7,8,9,10,11,12,13,15,16,17,18,19,20,22,23,24,25];
+const QK=[1,2,3,4,5,6,7,8,9,10,11,12,13,15,16,17,18,19,20,22,23,24,25,28,29,30,31,32,33];
 const NG=(()=>{
  // khung một phòng trên mặt bằng, đổi từ mét sang tọa độ tờ
  const G={'KT-17':[279.5,609.5],'KT-18':[257.5,569]},phong=(t,x1,x2,y1,y2)=>{const [x,y]=G[t]||[279.5,686.5],k=43.2;return[x+k*x1,y-k*y2,k*(x2-x1),k*(y2-y1)]};
@@ -56,6 +56,13 @@ const NG=(()=>{
  q23:[['@dien','So sơ đồ Đ-03 với bảng vật tư Đ-07.'],['Đ-03','Tổng ghi PĐ=14.0KW, còn cột công suất cộng lại là 15,9.',[535,285,64,18],[1398,300,72,590]],['Đ-07','Số lượng và loại áp tô mát, tủ điện trong bảng vật tư.',[930,739,748,200]]],
  q24:[['KT-08','Mái M (dưới ngói) không có dòng chống thấm. Mái M2 (lộ thiên) có 3 lớp.',[782,257,392,86],[1308,325,170,17]],['KT-09','Chỗ dùng mái M dưới ngói và mái M2 lộ thiên.',[572,552,34,52],[886,547,34,52]]],
  q25:[['KT-13','Kính dán an toàn 12MM, thép hộp 30X60X1.4MM.',[732,181,156,14],[732,283,150,14]]],
+ q28:[['@chum','So Đ-01 với bảng vật tư Đ-07.'],['Đ-01','Hai đèn chùm: phòng khách (4) và bàn ăn (8). Bảng ký hiệu có đèn ốp trần 20 W.',[490,526,48,52],[674,463,49,52],[953,1111,393,29],[502,1111,352,29]],['Đ-07','Dòng 2: đèn chùm 1 bộ. Dòng 3: đèn ốp trần 1 bộ.',[143,297,747,40],[143,337,747,40]],['KT-17','Bảng ký hiệu và hai vị trí quạt trần kèm đèn chùm.',[494,452,45,49],[677,389,43,48],[1203,877,231,72]]],
+ q29:[['@tuong','So Đ-01 với bảng vật tư Đ-07.'],['Đ-01','Bốn đèn tường: sảnh (1), hai cái ở sân trong (9), khu giặt (7). Bảng ký hiệu ghi 26 W.',[329,551,20,15],[843,513,15,10],[861,672,15,13],[1476,620,15,22],[953,1043,474,35]],['Đ-07','Dòng 7: đèn gắn tường ngoài nhà 12W, 2 bộ.',[143,497,747,40]],['KT-17','Chỉ có hai đèn tường ở sân trong, bảng ký hiệu gọi là đèn cầu thang.',[844,435,14,10],[862,596,13,10],[962,968,182,28]]],
+ q30:[['@guong','So Đ-01 với bảng vật tư Đ-07.'],['Đ-01','Hai đèn gương: chỗ rửa mặt (14) và WC 02 (4). Bảng ký hiệu ghi bóng 7 W, cao +1,8 m.',[902,438,26,18],[1354,622,24,13],[74,1111,418,28]],['Đ-07','Không có dòng đèn gương. Số thứ tự nhảy từ 7 sang 10.',[143,497,44,80]],['KT-17','Chỉ có một đèn gương, ở chỗ rửa mặt cạnh WC 01.',[902,362,26,11],[944,896,171,32]]],
+ q31:[['@led','So Đ-01 với bảng vật tư Đ-07.'],['Đ-01','Hai nét đứt quanh ô trần phòng khách, nhóm 5.',[449,465,142,8],[449,630,142,8],[449,465,8,173],[583,465,8,173],[953,1083,393,26]],['Đ-07','Dòng 4: đèn LED dây 25 m.',[143,377,747,40]],['KT-17','Ô trần giật cấp phòng khách.',[449,391,140,170]]],
+ q32:[['Đ-01','15 bộ công tắc trên mặt bằng và hai loại trong bảng ký hiệu.',[416,553,20,15],[416,560,20,15],[622,434,20,15],[822,509,20,15],[883,458,20,15],[922,672,20,15],[988,615,20,15],[1096,504,20,15],[1107,575,20,15],[1243,485,20,15],[1323,610,20,15],[1446,436,20,15],[1323,562,20,15],[1341,635,20,15],[1409,633,20,15],[502,1043,450,67]],['Đ-07','Dòng 12 đến 16: tổng 21 mặt công tắc.',[143,617,747,201]]],
+ q33:[
+  ['KT-18','Sảnh, bậc cấp ký hiệu ốp đá tự nhiên.',[232,323,160,124],[1155,878,230,42]],['KT-14','Chi tiết sảnh và bậc cấp. Tờ này không ghi vật liệu.',[246,252,474,526]]],
  k1:[['KC.10','Dầm D-4: 2Ø16 và 3Ø16 phía trên, 2Ø16 và 3Ø16 phía dưới. Hai dòng dưới ghi chỗ đặt thép tăng cường.',[1458,154,230,150],[1426,406,274,46]],['KC.09','Dầm D-4 có đoạn cong ở góc trước.',[336,308,136,116]]],
  k2:[['KC.09','Đầu D-1 nhô 600 trước trục 1.',[316,182,28,14],[316,99,28,15]],['KC.10','Đai Ø6, cách nhau 100-200, ghi chung cho cả dầm D-1.',[312,222,86,32]],['KC.12','Bảng thép tính 196 đai cho cả dầm D-1.',[276,360,604,46]]],
  k3:[['KC.01','Mục 5: L/4 sát gối Ø6a100, giữa nhịp Ø6a200.',[718,526,425,132]],['KC.02','Chi tiết 1: đai đầu tiên cách mép cột 50.',[350,140,30,20],[563,140,75,20]],['KC.10','Đai dầm D-1: Ø6, 100-200.',[312,222,86,32]]],
@@ -94,6 +101,7 @@ const NG=(()=>{
  }})();
 // nguồn không phải tờ bản vẽ, không mở được trên trang này
 const NGT={
+ q33:'Ảnh phối cảnh nhìn từ trên',
  q13:'Ba ảnh phối cảnh',
  q15:'Ảnh nhìn từ trên',
  q16:'Ba ảnh phối cảnh',
