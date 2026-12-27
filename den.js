@@ -41,32 +41,38 @@ const CANH={khach:['Đón khách',['F01','F02','F03','F07','F08','F09','F19']],l
 const MAUDEN={trang:['Trắng','#d9ebff'],trung:['Trung tính','#fff0d2'],am:['Ấm','#ffd095']};
 const DENLECH=[
  'Cao độ đèn theo trần ở KT-17: đa số phòng +3,30, ô giữa phòng khách +3,45, phòng thờ và WC +2,80.',
- 'Màu ánh sáng: tờ Đ-01 ghi đèn rọi 9 W ánh sáng trắng, nên mô hình để trắng.'];
+ 'Màu ánh sáng: tờ Đ-01 ghi đèn rọi 9 W ánh sáng trắng, còn ảnh render phòng khách dùng ánh ấm. Mô hình mở ra ở mức trung tính, đổi được ngay trong tab này.'];
 // ánh sáng: tính ngay trên từng mặt, theo từng phòng để đèn không xuyên tường. Minh họa, không phải tính độ rọi.
 const SANG=(()=>{
  // khu [x1,x2,y1,y2,trần], cùng số n thì dùng chung nhóm đèn
  const K=[[-3.4,3.15,2.7,5.75,4.4,0],[-.05,3.15,-.05,2.7,3,1],[3.15,11.85,-.05,5.75,3.6,2],[14,15.4,4.08,5.75,3.6,3],[11.85,15.4,-.05,4.08,4.94,3],[11.85,14,4.08,5.75,3,4],[15.4,19.25,1.375,5.75,3.6,5],[19.25,22.65,1.375,5.72,3.6,6],[24.475,27.6,1.175,2.725,3,8],[22.65,29.1,2.725,5.75,3.6,7],[22.65,24.475,1.375,2.725,3.6,7],[15.4,26.62,-.05,1.375,3.6,9],[26.62,32,-.05,2.725,3.6,10],[29.1,32,2.725,5.75,3.6,10]];
- const KP=[0,1,2,2,4,3,5,6,7,8,9,10],N=64*2,U={dT:{value:null},dB:{value:null},dK:{value:null},dR:{value:null},dA:{value:null},dO:{value:0},dC:{value:null}};
+ const KP=[0,1,2,2,4,3,5,6,7,8,9,10],N=64*2,U={dT:{value:null},dB:{value:null},dK:{value:null},dR:{value:null},dA:{value:null},dO:{value:0},dC:{value:null},dN:{value:null},uA:{value:new THREE.Color(.7,.7,.7)}};
  const vec=n=>Array.from({length:n},()=>new THREE.Vector4());
- return{U,init(){U.dC.value=U.dC.value||new THREE.Vector3();U.dB.value=vec(K.length);U.dK.value=vec(K.length);U.dA.value=vec(K.length);K.forEach((k,i)=>U.dB.value[i].set(k[0],k[1],k[2],k[3]))},
+ return{U,K,init(){U.dC.value=U.dC.value||new THREE.Vector3();U.dB.value=vec(K.length);U.dK.value=vec(K.length);U.dA.value=vec(K.length);K.forEach((k,i)=>U.dB.value[i].set(k[0],k[1],k[2],k[3]))},
  inject(s){Object.assign(s.uniforms,U);
-  s.vertexShader='varying vec3 vWp;varying vec3 vWn;\n'+s.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvWp=(modelMatrix*vec4(transformed,1.)).xyz;vWn=mat3(modelMatrix)*objectNormal;');
-  s.fragmentShader=`varying vec3 vWp;varying vec3 vWn;uniform highp sampler2D dT;uniform vec4 dB[${K.length}];uniform vec4 dK[${K.length}];uniform vec4 dA[${K.length}];uniform float dO;uniform vec3 dC;
-vec3 denSang(){if(dO<=0.)return vec3(0.);vec3 n=normalize(vWn);if(dot(n,dC-vWp)<0.)n=-n;vec3 q=vWp+n*.06;vec2 p=vec2(q.x,-q.z);
-for(int i=0;i<${K.length};i++){vec4 b=dB[i];if(p.x<b.x||p.x>=b.y||p.y<b.z||p.y>=b.w||q.y>dK[i].z||q.y<-.62)continue;
- vec3 e=dA[i].rgb;int a=int(dK[i].x),c=int(dK[i].y);
- for(int j=0;j<40;j++){if(j>=c)break;vec4 l=texelFetch(dT,ivec2(a+j,0),0),m=texelFetch(dT,ivec2(a+j,1),0);vec3 d=l.xyz-vWp;float r=dot(d,d),k;d/=sqrt(r);
-  if(l.w<.5)k=mix(.05,1.,smoothstep(.42,.93,d.y))*step(0.,d.y);else k=1.;
-  e+=m.rgb*k*max(dot(n,d)*.92+.08,0.)/(r+.12);}
- return (1.-exp(-e))*dO;}
-return vec3(0.);}
-`+s.fragmentShader.replace('vec3 outgoingLight = reflectedLight.directDiffuse','vec3 outgoingLight = diffuseColor.rgb*denSang() + reflectedLight.directDiffuse')},
+  s.vertexShader='attribute vec4 aL;varying vec4 vL;varying vec3 vWp;varying vec3 vWn;\n'+s.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvWp=(modelMatrix*vec4(transformed,1.)).xyz;vWn=mat3(modelMatrix)*objectNormal;vL=aL;');
+  // vL: (u, v, 1, bóng) mặt nhà có ảnh sáng nướng sẵn; (ngày, che khuất, 2, bóng) đồ nội thất; còn lại lấy mức trung bình của phòng
+  s.fragmentShader=`varying vec4 vL;varying vec3 vWp;varying vec3 vWn;uniform highp sampler2D dT;uniform sampler2D dN;uniform vec4 dB[${K.length}];uniform vec4 dK[${K.length}];uniform vec4 dA[${K.length}];uniform float dO;uniform vec3 dC;uniform vec3 uA;
+vec3 anhSang(vec3 mau,vec3 goc){vec3 n=normalize(vWn),t=normalize(vWp-dC);if(dot(n,t)>0.)n=-n;vec3 q=vWp+n*.06,r=reflect(t,n),e=vec3(0.),sp=vec3(0.);vec2 p=vec2(q.x,-q.z);int z=-1;
+ for(int i=0;i<${K.length};i++){vec4 b=dB[i];if(p.x<b.x||p.x>=b.y||p.y<b.z||p.y>=b.w||q.y>dK[i].z||q.y<-.62)continue;z=i;
+  if(dO>0.){e=dA[i].rgb;int a=int(dK[i].x),c=int(dK[i].y);
+  for(int j=0;j<40;j++){if(j>=c)break;vec4 l=texelFetch(dT,ivec2(a+j,0),0),m=texelFetch(dT,ivec2(a+j,1),0);vec3 d=l.xyz-vWp;float r2=dot(d,d),k;d/=sqrt(r2);
+   if(l.w<.5)k=mix(.05,1.,smoothstep(.42,.93,d.y))*step(0.,d.y);else k=1.;
+   e+=m.rgb*k*max(dot(n,d)*.92+.08,0.)/(r2+.12);if(vL.z>.5)sp+=m.rgb*pow(max(dot(r,d),0.),220.)*3.;}
+  e=(1.-exp(-e*.95))*dO;sp*=dO;}break;}
+ vec2 h=vec2(.8,1.);float g=vL.z>.5?vL.w:0.;
+ if(vL.z>1.5)h=vL.xy;else if(z<0)return goc;else if(vL.z>.5&&q.x>-.15&&q.x<29.15&&q.y<4.9)h=texture2D(dN,vL.xy).rg;else h=vec2(dK[z].w,.9);
+ h.x*=1.25;vec3 ng=uA*h.x*mix(.62,1.,h.y),den=e*mix(.38,1.,h.y);vec3 o=mau*(ng+den);
+ if(g>0.){float c=1.-abs(dot(n,t)),f=c*c*c*c*c;vec3 pt=mix(vec3(.30,.25,.19),vec3(.95,.93,.88),smoothstep(-.35,.55,r.y))*(uA*h.x+e*.8);
+  if(g>1.5)o=o*.25+mau*pt*1.05+mau*sp*.5;else{f=(.04+.6*f)*g;o=o*(1.-f)+pt*f+sp*f*1.5;}}
+ vec3 k=max(o-.45,0.);return min(o,vec3(.45))+.5*(1.-exp(-k/.5));}
+`+s.fragmentShader.replace('vec3 outgoingLight = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse','vec3 outgoingLight = reflectedLight.directDiffuse + anhSang(diffuseColor.rgb,reflectedLight.indirectDiffuse)')},
  // bật: tập khóa nhóm; mau: màu; o: độ mạnh
  set(bat,mau,o){const L=[],n=11,cot=new THREE.Color(mau).convertSRGBToLinear(),do_=new THREE.Color('#ff7a3c').convertSRGBToLinear(),sum=Array(n).fill(0),seg=[];
   for(let z=0;z<n;z++){const a=L.length;for(const k in DEN){const d=DEN[k];if(!bat.has(k)||KP[d.p]!=z||d.t=='quat')continue;const w={roi:2.7,chum:2.4,tuong:1.8,guong:.7,day:.32,suoi:1.6}[d.t],c=d.t=='suoi'?do_:cot;
     d.v.forEach((p,i)=>{const h=d.h||[0,0],hx=h[i*2]??h[0],hy=h[i*2+1]??h[1],z0=d.t=='tuong'?1.8:d.t=='guong'?1.8:d.t=='day'?3.4:(d.z||3.3)-(d.t=='chum'?.45:.02);L.push([p[0]+hx*.16,z0,-(p[1]+hy*.16),d.t=='roi'||d.t=='suoi'?0:1,c.r*w,c.g*w,c.b*w]);sum[z]+=w})}seg.push([a,L.length-a])}
   const D=new Float32Array(N*2*4);L.forEach((l,i)=>{D.set(l.slice(0,4),i*4);D.set([...l.slice(4),0],(N+i)*4)});U.dT.value&&U.dT.value.dispose();const t=new THREE.DataTexture(D,N,2,THREE.RGBAFormat,THREE.FloatType);t.needsUpdate=true;U.dT.value=t;
   // ánh sáng dội trong phòng, và phần lọt qua ô mở lớn sang phòng bên
-  const S=[14,8,48,16,5,17,14,20,6,14,12],b=sum.map((v,i)=>v/S[i]*.42),x={2:[[3,.12]],3:[[2,.12],[9,.1]],9:[[3,.1]],0:[[2,.08]],10:[[7,.05]],7:[[10,.03]]};
-  K.forEach((k,i)=>{const z=k[5],a=b[z]+(x[z]||[]).reduce((q,[j,f])=>q+b[j]*f,0);U.dK.value[i].set(seg[z][0],seg[z][1],k[4],0);U.dA.value[i].set(cot.r*a,cot.g*a,cot.b*a,0)});U.dO.value=o}}
+  const S=[14,8,48,16,5,17,14,20,6,14,12],b=sum.map((v,i)=>v/S[i]*.72),x={2:[[3,.12]],3:[[2,.12],[9,.1]],9:[[3,.1]],0:[[2,.08]],10:[[7,.05]],7:[[10,.03]]};
+  K.forEach((k,i)=>{const z=k[5],a=b[z]+(x[z]||[]).reduce((q,[j,f])=>q+b[j]*f,0);U.dK.value[i].set(seg[z][0],seg[z][1],k[4],(self.NT&&NT.sang?NT.sang.vung[i]:.7));U.dA.value[i].set(cot.r*a,cot.g*a,cot.b*a,0)});U.dO.value=o}}
 })();

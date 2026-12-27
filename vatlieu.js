@@ -48,8 +48,8 @@ santrong:{g:'Nền nhà',n:'Đá lát sân trong',st:'chon',van:'dasan',s:['KT-1
  bv:'KT-18 ghi ốp đá, mẫu mã do chủ đầu tư chọn.',dung:'Đá ghi be mặt nhám 300 × 600, chỉ để tạm.',hoi:'Bạn chọn loại đá. Chỗ này có cây và nước tưới nên cần mặt nhám.',w:[]},
 datuong:{g:'Tường, trần',n:'Đá ốp tường sân trong',st:'chon',van:'datuong',s:['KT-10'],go:['walk',[11.5,2.9,1.6],[14,.1,1.5]],
  bv:'Không tờ nào vẽ rõ mảng ốp.',dung:'Đá thanh ghép màu ghi be trên tường trục A, chỉ để tạm.',hoi:'Bạn chọn loại đá và mảng tường nào được ốp.',w:[]},
-sontrong:{g:'Tường, trần',n:'Sơn trong nhà',st:'gia',mau:'#f5f1e6',s:['KT-08'],go:['walk',[4,5,1.6],[7.5,2,1.3]],
- bv:'Không ghi mã màu trong nhà.',dung:'Trắng kem.',hoi:'Chọn mã màu.',w:[]},
+sontrong:{g:'Tường, trần',n:'Sơn trong nhà',st:'gia',mau:'#f3e9d6',s:['KT-08'],go:['walk',[4,5,1.6],[7.5,2,1.3]],
+ bv:'Không ghi mã màu trong nhà.',dung:'Kem ấm, theo ảnh render phòng khách bạn đã xem.',hoi:'Chọn mã màu.',w:[]},
 tran:{g:'Tường, trần',n:'Trần thạch cao',st:'dung',mau:'#fbfaf5',s:['KT-17'],go:['walk',[3.7,5.2,1.5],[7,2,3.1]],
  bv:'KT-17: trần +3,30, ô giật cấp phòng khách 2,9 × 3,6 m lên +3,45, WC +2,80.',dung:'Đúng cao độ và ô giật cấp. Dải đèn hắt quanh ô vẽ theo nét đứt trên KT-17.',hoi:'',w:[]},
 lamsong:{g:'Tường, trần',n:'Trần lam sóng ở sảnh, phòng thờ',st:'gan',van:'lamsong',s:['KT-17','KT-09'],go:['walk',[2.8,2.1,1.5],[.6,1,2.6]],
@@ -79,7 +79,7 @@ den:{g:'Thiết bị',n:'Đèn, quạt trần, công tắc',st:'gia',mau:'#eef5f
  bv:'Đ-01 và KT-17 đặt 60 đèn rọi âm trần 9 W ánh sáng trắng, khớp số lượng ở Đ-07. Ngoài ra có 2 đèn chùm kèm quạt trần, 4 đèn tường, 2 đèn gương, 2 đèn sưởi, 2 quạt thông gió.',dung:'Vị trí, nhóm và công tắc theo Đ-01, cao độ theo KT-17. Kiểu dáng đèn, quạt là giả định vì không có hãng, mã. Bật tắt từng nhóm ở tab Đèn.',hoi:'Chọn kiểu đèn và màu ánh sáng. Bản vẽ ghi ánh sáng trắng, phòng ngủ có thể hợp màu ấm hơn.',w:[]},
 kesach:{g:'Thiết bị',n:'Kệ sách phòng khách',st:'gia',van:'vango',s:['KT-01','KT-03','KT-17'],go:['walk',[5.55,4.7,1.6],[5.55,.3,1.4]],
  bv:'KT-01 chỉ ghi chữ “kệ sách” và vẽ đường bao dài 4,5 m, sâu 0,5 m. Không có mặt đứng hay chi tiết.',
- dung:'Phần này là đề xuất. Ván lõi chống ẩm phủ melamine vân gỗ, cùng tông với cửa: đợt và vách 25 mm, cánh 18 mm, hậu 9 mm. Kích thước ở bản vẽ kệ trong tab Cần hỏi.',
+ dung:'Phần này là đề xuất, theo ảnh render phòng khách. Ván lõi chống ẩm phủ melamine vân gỗ, cùng tông với cửa: đợt và vách 25 mm, cánh 18 mm, hậu 9 mm. Kích thước ở bản vẽ kệ trong tab Cần hỏi.',
  hoi:'Chọn màu ván trên mẫu thật. Khung làm bằng ván dán chống ẩm thì cứng và chịu ẩm tốt hơn ván sợi, giá thường cao hơn.',w:[]},
 bon:{g:'Thiết bị',n:'Bồn nước 1,5 m³',st:'gan',mau:'#b9c2c6',s:['N-02','KT-09'],go:['tank'],
  bv:'N-02 đặt bồn nằm trên sàn mái, dưới mái ngói.',dung:'Khối bồn vẫn theo N-02, chưa đổi theo sản phẩm.',
@@ -111,7 +111,7 @@ const VAN=(()=>{
  the:{w:.5,h:.28,p:[512,256],f(c,W,H,r){c.fillStyle='#5b5d5f';c.fillRect(0,0,W,H);for(let j=0;j<4;j++)for(let i=-1;i<2;i++){c.fillStyle=hex('#8c8f91',(r()-.5)*26);c.fillRect(i*W/2+(j%2?W/4:0)+4,j*H/4+4,W/2-8,H/4-8)}}},
  granit:{w:1.2,h:1.2,p:[512,512],f(c,W,H,r){c.fillStyle='#5f6264';c.fillRect(0,0,W,H);hat(c,W,H,r,26000,['#2c2e30','#7f8284','#4a4d50','#a2a4a3','#6c6a66'],1,3.4);mach(c,W,H,2,2,'#3b3d3f',2)}},
  xanh:{w:.4,h:.4,p:[256,256],f(c,W,H,r){c.fillStyle='#d6dccf';c.fillRect(0,0,W,H);o(c,W,H,2,8,(x,y,w,h,i,j)=>{for(const dx of j%2?[-W,0]:[0]){c.fillStyle=hex('#2f7463',((i*31+j*17)%23)-11);c.fillRect(x+dx+(j%2?w/2:0)+2,y+2,w-4,h-4)}})}},
- gach1000:{w:2,h:2,p:[1024,1024],f(c,W,H,r){o(c,W,H,2,2,(x,y,w,h)=>{c.save();c.beginPath();c.rect(x,y,w,h);c.clip();c.fillStyle=hex('#ddd6c8',(r()-.5)*5);c.fillRect(x,y,w,h);c.translate(x,y);loang(c,w,h,r,20,['rgba(255,252,244,.16)','rgba(176,162,138,.10)'],60,210);
+ gach1000:{w:2,h:2,p:[1024,1024],f(c,W,H,r){o(c,W,H,2,2,(x,y,w,h)=>{c.save();c.beginPath();c.rect(x,y,w,h);c.clip();c.fillStyle=hex('#ebe4d6',(r()-.5)*4);c.fillRect(x,y,w,h);c.translate(x,y);loang(c,w,h,r,20,['rgba(255,252,244,.16)','rgba(176,162,138,.10)'],60,210);
    for(let i=0;i<7;i++){let a=r()*w,b=r()*h,t=r()*6.28;c.strokeStyle=`rgba(150,132,104,${.08+r()*.16})`;c.lineWidth=.7+r()*1.8;c.beginPath();c.moveTo(a,b);for(let k=0;k<26;k++){t+=(r()-.5)*.7;a+=Math.cos(t)*20;b+=Math.sin(t)*20;c.lineTo(a,b)}c.stroke()}c.restore()});mach(c,W,H,2,2,'#8f8675',3)}},
  go:{w:2.4,h:1.2,p:[1024,512],f(c,W,H,r){o(c,W,H,2,2,(x,y,w,h)=>tho(c,x,y,w,h,r,'#bb9468',130,.26));mach(c,W,H,2,2,'#79593a',2)}},
  wcnen:{w:.8,h:1.6,p:[512,1024],f(c,W,H,r){cat('#8f9293',['#7a7d7f','#a5a7a7','#85888a'])(c,W,H,r);mach(c,W,H,2,2,'#5f6263',3)}},

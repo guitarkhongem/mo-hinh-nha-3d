@@ -7,7 +7,7 @@ function buildHouse(roofVer,clip){
   const m=new THREE.MeshLambertMaterial({color:c,side:THREE.DoubleSide,clippingPlanes:clip,clipShadows:true,...o});m.color.convertSRGBToLinear();
   // mặt trong của khối bị cắt tô màu đậm để nhìn ra phần vật liệu bị cắt
   if(!o.transparent&&!o.map)cap(m);else m.onBeforeCompile=s=>SANG.inject(s);return cache[key]=m};
- const cap=m=>{m.onBeforeCompile=s=>{SANG.inject(s);s.fragmentShader=s.fragmentShader.replace('#include <dithering_fragment>','#include <dithering_fragment>\nif(!gl_FrontFacing&&opacity>0.9) gl_FragColor=vec4(0.27,0.30,0.33,1.0);')};return m};
+ const cap=m=>{m.onBeforeCompile=s=>{SANG.inject(s);s.fragmentShader=s.fragmentShader.replace('#include <dithering_fragment>','#include <dithering_fragment>\n#if NUM_CLIPPING_PLANES > 0\nif(!gl_FrontFacing&&opacity>0.9) gl_FragColor=vec4(0.27,0.30,0.33,1.0);\n#endif')};return m};
  // vật liệu hoàn thiện, xem vatlieu.js. k: khóa trong VLIEU; van: vân bề mặt; đổ vân theo mét thật
  const V_={},vm=(k,van=VLIEU[k].van)=>{const id=k+'/'+van;if(V_[id])return V_[id];const d=VAN(van),t=new THREE.CanvasTexture(d.c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1/d.w,1/d.h);t.encoding=THREE.sRGBEncoding;t.anisotropy=8;
   const m=cap(new THREE.MeshLambertMaterial({color:'#ffffff',map:t,side:THREE.DoubleSide,clippingPlanes:clip,clipShadows:true}));m.userData={vl:k,uv:1};return V_[id]=m},
@@ -128,7 +128,7 @@ function buildHouse(roofVer,clip){
   const e=(d,u,v,z1,z2,q)=>{const r=hx?box('lamp',Math.min(x,x+hx*d),Math.max(x,x+hx*d),y+u,y+v,z1,z2,q,i):box('lamp',x+u,x+v,Math.min(y,y+hy*d),Math.max(y,y+hy*d),z1,z2,q,i);r.userData.ct=k};
   e(.01,-w,w,1.255,1.345,m);G.forEach((q,j)=>e(.015,-w+.012+j*(2*w-.024)/G.length+.003,-w+.012+(j+1)*(2*w-.024)/G.length-.003,1.27,1.33,rim))}
  // bật tắt: màu mặt đèn đổi theo nhóm
- const den=(bat,mau,dem)=>{for(const k in glow){const o=bat.has(k),t=DEN[k].t;glow[k].emissive.set(!o||t=='quat'?'#000000':t=='suoi'?'#ff6a2a':mau).convertSRGBToLinear();glow[k].emissiveIntensity=t=='day'?.9:1.2}SANG.set(bat,mau,dem?1:.3)};
+ const den=(bat,mau,dem)=>{for(const k in glow){const o=bat.has(k),t=DEN[k].t;glow[k].emissive.set(!o||t=='quat'?'#000000':t=='suoi'?'#ff6a2a':mau).convertSRGBToLinear();glow[k].emissiveIntensity=t=='day'?.9:1.2}for(const m of le.toa)m.emissiveIntensity=dem?.95:.3;SANG.set(bat,mau,dem?1:.3)},le={cua:[],toa:[]};
 
  // ---- NỀN
  const fl=(x1,x2,y1,y2,z,m,i,ox=0,oy=0)=>uv(box('floor',x1,x2,y1,y2,z-.12,z,m,i).geometry,ox,oy);
@@ -238,32 +238,9 @@ function buildHouse(roofVer,clip){
  const f=(x1,x2,y1,y2,z1,z2,m,n)=>box('furn',x1,x2,y1,y2,z1,z2,m,n?[n,'Vị trí theo KT-01, chiều cao giả định','KT-01']:0);
  const fab=M('#7d8f98'),wh=M('#f4f4f1'),wt=M('#b58455'),blu=M('#5f86a6'),gr=M('#4f8a4a'),blk=M('#23282b'),ks=vm('kimsa');
  const cyl=(x,y,r,z1,z2,m)=>{const g=new THREE.CylinderGeometry(r,r,z2-z1,20);g.translate(x,(z1+z2)/2,-y);add('furn',g,m);return g},ball=(x,y,z,r)=>{const g=new THREE.IcosahedronGeometry(r,1);g.translate(x,z,-y);add('furn',g,gr)};
- f(.85,2.37,.12,.85,0,1.2,wt,'Bàn thờ');f(3.4,7.7,5.3,5.68,0,.4,wt,'Kệ tivi');f(4.75,6.2,5.62,5.68,.8,1.65,blk,'Tivi');
- // kệ sách đề xuất: bệ 0,5 m, kệ trên sâu 0,3 m, góc bo R300 theo KT-03
- {const g=vm('kesach'),i=['Kệ sách (đề xuất)','Rộng 4,5 m, cao 2,7 m. Bản vẽ chỉ có vị trí và đường bao','KT-01, KT-03'],e=.004,b=(...p)=>box('furn',...p,g,i),mo=M('#efe7d6'),toi=M('#6f5236');
-  const van=(y,z,d=.025)=>{const s=new THREE.Shape();s.moveTo(3.3+e,y);s.lineTo(3.3+e,.4);s.absarc(3.6,.4,.3-e,Math.PI,1.5*Math.PI,false);s.lineTo(7.5,.1+e);s.absarc(7.5,.4,.3-e,1.5*Math.PI,2*Math.PI,false);s.lineTo(7.8-e,y);s.lineTo(3.3+e,y);flat('furn',s,z-d,z,g,i)};
-  van(.6,.9);for(const z of[1.3,1.66,2.02,2.36,2.7])van(.4,z);
-  for(let k=0;k<6;k++)b(3.6+k*.775,3.625+k*.775,.105,.4,.9,2.675);
-  box('furn',3.625,7.5,.103,.112,.9,2.675,mo,i);
-  b(3.304,3.61,.58,.598,.06,.872);b(7.49,7.796,.58,.598,.06,.872);for(let k=0;k<5;k++)b(3.614+k*.775,4.385+k*.775,.58,.598,.06,.872);box('furn',3.304,7.796,.54,.56,0,.06,toi,i);
-  for(let k=0;k<5;k++){b(3.629+k*.775,4.371+k*.775,.382,.4,2.364,2.671);box('furn',3.97+k*.775,4.03+k*.775,.4,.408,2.375,2.385,toi,i)}
-  for(const z of[1.635,2.335])box('furn',3.63,7.49,.37,.382,z-.008,z,M('#fff0cf'),['Dải đèn LED dưới đợt (đề xuất)','Bản vẽ chưa có, chỉ làm nếu bạn muốn','']);
-  for(const x of[4,5.55,7.1])box('furn',x-.06,x+.06,.112,.12,.98,1.06,M('#fbfbf8'),['Ổ cắm đôi trên bệ kệ (đề xuất)','Đ-02 không có ổ cắm nào ở tường này','Đ-02']);
-  // vài cuốn sách cho dễ hình dung
-  const mau=['#7a3b34','#33526b','#c9a45c','#4d6b57','#d9d2c3','#8a8f94'].map(c=>M(c));let r=7;const n=()=>(r=r*16807%2147483647)/2147483647;
-  for(let z=0;z<4;z++)for(let k=0;k<5;k++){if((z*2+k)%4==1)continue;let x=3.64+k*.775+(z%2?.2:0),h=[.9,1.3,1.66,2.02][z],c=4+n()*4|0;while(c--){const w=.022+n()*.028;box('furn',x,x+w,.13,.13+.17+n()*.05,h,h+.2+n()*.09,mau[n()*6|0],i);x+=w+.002}}}
- f(3.8,6.6,.72,1.6,0,.42,fab,'Sofa');f(3.8,6.6,.72,.92,.42,.8,fab);f(6.8,7.7,.72,2.85,0,.42,fab,'Sofa');f(7.5,7.7,.72,2.85,.42,.8,fab);f(4.65,5.95,2.1,2.7,.3,.36,wt,'Bàn trà');f(4.9,5.7,2.25,2.55,0,.3,wt);cyl(5.56,3.15,.32,0,.42,blu);
- f(9.35,10.15,4.2,5.68,.72,.76,wt,'Bàn ăn');cyl(9.75,4.5,.06,0,.72,dark);cyl(9.75,5.4,.06,0,.72,dark);for(const y of[5.35,4.85,4.35])for(const x of[9,10.5])cyl(x,y,.18,0,.45,blu);
- // ô 0,8 × 0,8 m ở góc trục 3 chừa cho tủ lạnh; khoang dưới chậu để hở cho thấy máy lọc nước
- f(8.82,9.5,.12,.77,0,.86,wh,'Tủ bếp');f(10.5,11.77,.12,.77,0,.86,wh,'Tủ bếp');f(11.12,11.77,.77,2.28,0,.86,wh,'Tủ bếp');f(9.5,10.5,.12,.14,.05,.86,wh,'Tủ bếp');f(9.5,10.5,.12,.77,0,.08,wh,'Tủ bếp');f(9.5,10.5,.75,.77,.8,.86,wh,'Tủ bếp');
- f(8.8,11.77,.12,.79,.86,.9,ks,'Mặt bếp');f(11.1,11.77,.79,2.28,.86,.9,ks,'Mặt bếp');f(9.58,10.42,.24,.7,.9,.904,inox,'Chậu rửa hai hố');f(9.62,9.98,.28,.63,.9035,.906,M('#7d8588'),'Chậu rửa hai hố');f(10.02,10.38,.28,.63,.9035,.906,M('#7d8588'),'Chậu rửa hai hố');f(9.62,9.98,.28,.63,.68,.86,inox,'Chậu rửa hai hố');f(10.02,10.38,.28,.63,.68,.86,inox,'Chậu rửa hai hố');cyl(10,.2,.014,.9,1.2,inox);f(9.988,10.012,.2,.42,1.19,1.212,inox);
- {const q=['Tủ lạnh (suy ra từ bản vẽ)','Ô 0,8 × 0,8 m trên KT-01 không ghi tên, Đ-02 có ổ cắm riêng. Tủ 700 × 700 × 1.780 mm là cỡ giả định','KT-01, Đ-02'],n=['Máy lọc nước dưới chậu (gợi ý)','Bản vẽ không có máy lọc nước. Vẽ khoang tủ để hở cho dễ thấy, thực tế có cánh tủ','Đ-02, N-01'],k=(...p)=>box('furn',...p),tl=M('#c3c9cc'),tay=M('#6b7276'),lo=M('#4f8fc0');
-  k(8.05,8.75,.15,.8,.03,1.78,tl,q);k(8.05,8.75,.8,.85,.03,.62,tl,q);k(8.05,8.75,.8,.85,.635,1.78,tl,q);k(8.08,8.72,.18,.78,0,.03,blk,q);k(8.68,8.7,.85,.88,.75,1.35,tay,q);k(8.68,8.7,.85,.88,.3,.58,tay,q);
+ {const n=['Máy lọc nước dưới chậu (gợi ý)','Bản vẽ không có máy lọc nước. Nằm sau cánh tủ dưới chậu. Mở điểm máy lọc nước để thấy bên trong','Đ-02, N-01'],k=(...p)=>box('furn',...p),lo=M('#4f8fc0');
   k(10.08,10.36,.2,.62,.08,.5,M('#eef1f2'),n);k(10.1,10.34,.62,.625,.36,.46,blk,n);for(const x of[10.13,10.22,10.31]){const g=new THREE.CylinderGeometry(.032,.032,.24,16);g.translate(x,.21,-.65);add('furn',g,lo,n)}
   const g=new THREE.CylinderGeometry(.009,.009,.22,12);g.translate(10.5,1.01,-.2);add('furn',g,inox,n);k(10.493,10.507,.2,.32,1.11,1.124,inox,n);k(10.493,10.507,.308,.32,1.08,1.11,inox,n);k(10.215,10.225,.15,.2,.4,.86,lo,n)}
- f(11.2,11.68,1.2,1.9,.9,.92,M('#3a4146'),'Bếp từ');f(9,11.77,.12,.45,1.5,2.2,wh,'Tủ bếp trên');
- f(13.35,14.05,1.4,3.1,.4,.48,wt,'Bàn gỗ sân trong');f(13.5,13.6,1.6,2.9,0,.4,dark);f(13.8,13.9,1.6,2.9,0,.4,dark);cyl(13.7,3.45,.07,0,1.9,dark);ball(13.7,3.45,2.3,.55);ball(13.45,3.3,1.95,.35);for(const[x,y]of[[12.95,1.6],[12.95,2.15],[12.95,2.7],[14.35,1.8],[14.35,2.5]])cyl(x,y,.17,0,.42,blu);
- f(12.2,15,.12,.5,0,.3,st,'Bồn cây');for(let k=0;k<6;k++)ball(12.4+k*.47,.32,.48,.24);cyl(12.6,3.6,.18,0,.35,st);ball(12.6,3.6,.7,.33);
  const xi=vc('xi'),su=vc('lavabo','#f7f7f4'),tu=vc('lavabo'),nong=vc('nong');
  // bồn cầu 700 × 390 × 730; y: mặt tường, s: hướng ra phòng
  const wc=(x,y,s)=>{const i=['Bồn cầu Viglacera V38M','700 × 390 × 730 mm, một khối','KT-15, KT-16'],Y=d=>-(y+s*d),z=-.05,b=(w,d1,d2,z1,z2)=>box('furn',x-w/2,x+w/2,Math.min(y+s*d1,y+s*d2),Math.max(y+s*d1,y+s*d2),z+z1,z+z2,xi,i);
@@ -280,11 +257,7 @@ function buildHouse(roofVer,clip){
   box('furn',hx-.2,hx+.2,...y2(.3),2.15,2.55,nong,['Bình nóng lạnh 20 lít','Ferroli MIDO-DE. Cỡ và vị trí ước lượng','KT-15, KT-16'])};
  wc(13.45,5.685,-1);wc(26.05,1.261,1);f(12.915,12.925,4.2,5.68,-.05,2,glass,'Vách kính');f(26.5,26.51,1.27,2.63,-.05,2,glass,'Vách kính');lv(14.7,5.696,-1);lv(25.06,1.261,1);sen(12.45,5.685,-1,12.25);sen(27.05,1.261,1,27.25);
 
- f(1.15,2.35,5.28,5.66,-.05,.85,vm('gachsanh','vango'),'Tủ gỗ ở sảnh (theo ảnh)');
- const bed=(x1,x2,y1,y2,hd)=>{f(x1,x2,y1,y2,0,.3,wt,'Giường');f(x1+.04,x2-.04,y1+.04,y2-.04,.3,.5,wh);if(hd=='x'){f(x2-.06,x2,y1,y2,.3,1,wt);f(x2-.5,x2-.1,y1+.12,y2-.12,.5,.6,blu);f(x1+.04,x2-.8,y1+.03,y2-.03,.5,.53,blu)}else{f(x1,x2,y2-.06,y2,.3,1,wt);f(x1+.12,x2-.12,y2-.5,y2-.1,.5,.6,blu);f(x1+.03,x2-.03,y1+.04,y2-.8,.5,.53,blu)}};
- bed(17.15,19.15,4.55,5.65,'x');bed(17.15,19.15,2.5,3.6,'x');f(15.5,16.05,2.45,5.68,.7,.74,wt,'Bàn học');f(15.5,16,3.9,3.95,0,.7,wt);f(15.5,16,2.45,2.5,0,.7,wt);for(const y of[4.9,3.1])cyl(16.35,y,.2,0,.45,blu);f(16.95,19.15,1.47,2.05,0,2.4,wh,'Tủ áo');
- bed(20.45,22.55,2.75,4.35,'x');f(20.35,22.55,1.47,2.05,0,2.4,wh,'Tủ áo');f(22,22.5,4.5,5,0,.5,wt,'Tủ đầu giường');f(22.74,23.3,2.5,5.68,0,2.4,wh,'Tủ áo');
- bed(25.1,27,3.65,5.68,'y');f(24.4,24.95,5.2,5.68,0,.5,wt,'Tủ đầu giường');f(27.1,27.7,5.2,5.68,0,.5,wt,'Tủ đầu giường');f(27.78,28.45,1.95,2.6,-.15,.72,wh,'Máy giặt');for(let k=0;k<4;k++)ball(30.8,5.35-k*.6,.1,.27);
+ f(27.78,28.45,1.95,2.6,-.15,.72,wh,'Máy giặt');for(let k=0;k<4;k++)ball(30.8,5.35-k*.6,.1,.27);
 
  // ---- CỔNG, MÁI XE, SÂN TRƯỚC: chỉ có trên ảnh phối cảnh, kích thước ước lượng từ ảnh
  {const tex=(w,hh,f)=>{const c=document.createElement('canvas');c.width=c.height=256;f(c.getContext('2d'));const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1/w,1/hh);t.encoding=THREE.sRGBEncoding;t.anisotropy=8;return t};
@@ -311,5 +284,5 @@ function buildHouse(roofVer,clip){
  const bush=(x,y,z,rr)=>{const g=new THREE.IcosahedronGeometry(rr,1);g.translate(x,z,-y);add('yard',g,leafc)};bush(-13.2,.5,.05,.3);bush(-13.2,.95,-.05,.26);bush(-13.2,1.4,.0,.22);bush(-13.2,1.75,.75,.24);box('yard',-13.22,-13.18,1.73,1.77,-.34,.7,dark);bush(-.45,.45,.0,.3);bush(-12.3,5.35,0,.3)}
  // ---- ĐẤT
  const gm=new THREE.MeshLambertMaterial({color:'#b9c7a6',transparent:true,opacity:1,side:THREE.DoubleSide});{const s=path(new THREE.Shape(),rect(-160,190,-160,160));s.holes.push(path(new THREE.Path(),rect(-.1,32.2,-.1,5.9)));const g=new THREE.ShapeGeometry(s);g.rotateX(-Math.PI/2);g.translate(0,-.5,0);const k=new THREE.Mesh(g,gm);k.receiveShadow=true;G.ground.add(k);G.ground.userData.m=gm}
- return{root,G,zt,T,marks,den,mats:{duc:[wall,inn,greyW,...['wcvach/wcvach','kimsa/kimsa','datuong/datuong','the/the','gachsanh/xanh'].map(k=>V_[k])]}};
+ return{root,G,zt,T,marks,den,...le,mats:{duc:[wall,inn,greyW,...['wcvach/wcvach','kimsa/kimsa','datuong/datuong','the/the','gachsanh/xanh'].map(k=>V_[k])]}};
 }

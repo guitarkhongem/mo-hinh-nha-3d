@@ -89,7 +89,7 @@ ASK.push(
  {lv:2,t:'Phòng hai giường: trước tủ áo chỉ còn 0,39 m',gc:'0,39 m giữa giường và tủ',p:[18.1,2.27,.5],cam:[17.7,2.1,8.2],to:[17.6,2.9,0],v:'plan',
   d:'Đo trên KT-01: tủ áo sâu 0,6 m, dài 2,2 m, mặt tủ cách giường gần nhất 0,39 m. Giữa hai giường là 0,84 m.',
   e:'Cánh tủ thường rộng 0,4–0,5 m nên không mở hết được, và khó đứng lấy đồ.',
-  a:'Làm tủ cửa lùa, hoặc dời giường lại gần nhau để trước tủ rộng hơn. Dời 0,25 m thì trước tủ còn 0,64 m, giữa hai giường còn 0,59 m.'},
+  a:'Làm tủ cửa lùa, hoặc dời giường lại gần nhau để trước tủ rộng hơn. Dời 0,25 m thì trước tủ còn 0,64 m, giữa hai giường còn 0,59 m. Mô hình đang đặt giường rộng 0,9 m, trước tủ còn khoảng 0,55 m, nên vẫn hợp cửa lùa hơn.'},
  {lv:2,t:'Điều hòa: sơ đồ điện 4 máy, mặt bằng 3 máy',gc:'Đ-03: 4 nhánh. ĐH-01: 3 máy',p:[5.6,5.4,2.5],m:[[16.2,1.62,2.5],[19.95,1.62,2.5],[27.9,2.92,2.5]],cam:null,v:'plan',
   d:'Đ-03 có 4 nhánh điều hòa. ĐH-01 chỉ đặt 3 máy 12.000 BTU/h, đều ở phòng ngủ. Phòng khách và bếp liền nhau, thông ra sân trong, không có máy và cũng không có ống chờ.',
   e:'ĐH-01 vẽ 3 dàn lạnh nhưng chỉ có 2 dàn nóng, đặt ở khu giặt. Ghim chỉ đánh dấu vị trí, mô hình chưa dựng máy.',
@@ -102,10 +102,10 @@ ASK.push(
   d:'KT-01 có máy giặt nhưng không vẽ chỗ phơi. KT-02 cho thấy mái sau che gần hết sân sau, chỉ còn dải hở trời khoảng 0,6 m sát tường cuối đất. Dầm sân sau đã đổ ra xa hơn khoảng 1,7 m, nên dải hở thực tế có thể rộng khoảng 2,3 m.',
   e:'Hai dàn nóng điều hòa trên ĐH-01 cũng ở khu giặt, chiếm một phần tường. Dưới mái thì phơi được khi mưa, nhưng ít nắng.',
   a:'Có thể dùng giàn phơi kéo treo dưới mái, dọc tường trục A. Cần chừa chỗ bắt vít chịu lực và tránh hướng gió dàn nóng. Nếu định mua máy sấy, thêm ổ cắm và chỗ đặt.'},
- {lv:2,g:1,t:'Kệ sách phòng khách: đề xuất, chờ bạn duyệt',gc:'Đề xuất: 4,5 m, cao 2,7 m',p:[5.55,.45,2.2],cam:[5.55,4.7,1.6],to:[5.55,.3,1.4],v:'walk',
+ {lv:2,g:1,t:'Kệ sách phòng khách: theo ảnh render bạn đã xem',gc:'Đề xuất: 4,5 m, cao 2,7 m',p:[5.55,.45,2.2],cam:[5.55,4.7,1.6],to:[5.55,.3,1.4],v:'walk',
   d:'Bản vẽ chỉ có vị trí và đường bao: hốc rộng 4,5 m, sâu 0,5 m, hai góc trong bo R300. Đề xuất: bệ dưới sâu 0,5 m cao 0,9 m, phía trên là 5 khoang kệ sâu 0,3 m, lòng rộng 0,75 m. Bốn tầng để hở, tầng trên cùng có cánh. Hai góc bo làm kệ góc tròn.',
-  e:'Lưng sofa cách kệ chỉ khoảng 0,09 m, nên tủ dưới không mở cánh được. Vì vậy bệ dưới để rỗng, ốp tấm tháo được để đi dây, đồ cần cất kín để ở tầng trên. Trên mặt bệ có 3 ổ cắm đôi. Bốn tầng đầy sách có thể nặng khoảng 450 kg, nên khung phải đứng trên nền, vít vào tường chỉ để chống đổ.',
-  a:'Bạn duyệt kiểu này, hay muốn cánh kín nhiều hơn? Đi dây ổ cắm và đèn kệ trước khi trát tường. Thợ đo lại hốc sau khi trát xong rồi mới cắt ván.'}
+  e:'Theo KT-01, lưng sofa cách kệ chỉ khoảng 0,09 m, tủ dưới sẽ không mở cánh được. Mô hình đã dời sofa ra, cách kệ 0,5 m, để tủ dưới có 12 cánh mở. Đổi lại phòng khách phía trước sofa hẹp đi khoảng 0,4 m. Trên mặt bệ có 3 ổ cắm đôi. Bốn tầng đầy sách có thể nặng khoảng 450 kg, nên khung phải đứng trên nền, vít vào tường chỉ để chống đổ.',
+  a:'Muốn thêm cánh kín thì báo trước khi đặt thợ. Đi dây ổ cắm và đèn kệ trước khi trát tường. Thợ đo lại hốc sau khi trát xong rồi mới cắt ván.'}
 );
 const WHEN=[['Trước khi lấp đất, làm nền',[3,4,5,12,16,17,18,32,33,34]],['Trước khi xây tường, làm mái',[1,2,9,10,14,19,20,22,35,36,37]],['Trước khi đi điện, đặt cửa, lát ốp',[6,7,8,11,21,23,24,25,26,27,28,29,30,31,38,39,40,41,42,43,44]],['Phần ngoài nhà',[13,15]]];
 
