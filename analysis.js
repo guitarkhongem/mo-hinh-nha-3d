@@ -44,23 +44,29 @@ ASK.push(
   a:'Đếm lại theo Đ-01 trước khi mua, và hỏi các mặt dư dùng ở đâu.'},
  {lv:2,t:'Nền sảnh: bản vẽ là đá tự nhiên, ảnh là gạch hoa văn',gc:'KT-18: đá tự nhiên. Ảnh: gạch hoa văn',p:[1.5,4.2,-.02],cam:[-4.6,3.6,2.6],to:[1.6,4.2,.2],v:'all',
   d:'KT-18 ký hiệu sảnh và bậc cấp ốp đá tự nhiên. Ảnh phối cảnh nhìn từ trên lại vẽ nền sảnh lát gạch hoa văn be và ghi, còn bậc cấp là đá tối màu.',e:'Mô hình đang theo bản vẽ, dùng đá granite ghi đậm.',
-  a:'Chọn đá hay gạch hoa văn cho nền sảnh. Loại nào cũng nên có mặt nhám vì sảnh hở, dễ ướt khi mưa.'}
+  a:'Chọn đá hay gạch hoa văn cho nền sảnh. Loại nào cũng nên có mặt nhám vì sảnh hở, dễ ướt khi mưa.'},
+ {lv:2,t:'Chỗ đặt tủ lạnh không được ghi tên',gc:'Ô 0,8 × 0,8 m, suy ra là chỗ tủ lạnh',p:[8.4,.9,1.45],cam:[9.9,3.2,1.6],to:[8.7,.5,.95],v:'walk',
+  d:'KT-01 vẽ một ô khoảng 0,8 × 0,8 m ở góc bếp sát trục 3, tách khỏi bàn bếp, không ghi là gì. Đ-02 đặt một ổ cắm cao +0,4 m ngay trong ô này, cách mặt tường 500 mm. Mô hình suy ra đây là chỗ tủ lạnh.',e:'Tủ rộng tối đa 0,8 m, chưa trừ khe thoát nhiệt mà hãng yêu cầu. Ví dụ cần chừa 50 mm mỗi bên thì tủ chỉ nên rộng khoảng 700 mm. Một bên ô là tường, nên xem trước hướng mở cánh.',
+  a:'Ô này có phải chỗ đặt tủ lạnh không? Chọn cỡ tủ trước khi đóng tủ bếp, cắt đá.'},
+ {lv:2,t:'Chưa có chỗ cho máy lọc nước',gc:'Gợi ý: đặt dưới chậu rửa',p:[10.22,.66,.45],cam:[9.6,2.5,1.35],to:[10.1,.5,.6],v:'walk',
+  d:'KT-01, Đ-02 và N-01 không vẽ, không ghi máy lọc nước. Dưới chậu rửa là chỗ hợp lý: Đ-02 có ổ cắm +0,4 m sau chậu, N-01 đưa ống nước tới đúng chậu.',e:'Máy và vòi riêng trong mô hình là gợi ý, không phải yêu cầu của bản vẽ.',
+  a:'Có lắp máy lọc dưới chậu không? Nếu có, chừa van chờ nước lạnh, chỗ xả nước thải của máy, lỗ vòi trên mặt đá và khoang trống trong tủ.'}
 );
-const WHEN=[['Trước khi làm móng, nền',[3,4,5,12,16,17,18]],['Trước khi xây tường, làm mái',[1,2,9,10,14,19,20,22]],['Trước khi đi điện, đặt cửa, lát ốp',[6,7,8,11,21,23,24,25,26,27,28,29]],['Phần ngoài nhà',[13,15]]];
+const WHEN=[['Trước khi làm móng, nền',[3,4,5,12,16,17,18]],['Trước khi xây tường, làm mái',[1,2,9,10,14,19,20,22]],['Trước khi đi điện, đặt cửa, lát ốp',[6,7,8,11,21,23,24,25,26,27,28,29,30,31]],['Phần ngoài nhà',[13,15]]];
 
 // phần nhà. r: khung trên mặt bằng [x1,x2,y1,y2]; room: thứ tự trong ROOMS
 const PARTS={
  mong:{n:'Móng và nền',go:['struct',[-5,-14,5],[13,2.9,-.8]],t:'Thép móng, dầm móng, móng tường trong bảng KC.03 và KC.13 cộng lại 2.183 kg, chưa tính hao hụt và bể tự hoại.',q:[3,4,5,16,17,18,12]},
  khung:{n:'Cột, dầm, sàn mái, tường',go:['struct',[-3,-17,11],[15,2.9,1.4]],t:'Thép cột, dầm mái, sàn mái, giằng mái cộng lại 3.862 kg: cột 566, dầm mái 1.483, sàn mái 1.684, giằng 129. Chưa tính hao hụt và lanh tô.',q:[20,3,2,12]},
  mai:{n:'Mái ngói',go:['all',[-8,-16,13],[13,2.9,4]],t:'Hai mái dốc lệch nhau, mái trước cao +5,750, mái sau +6,350 theo mặt cắt. Phần mái kính và rãnh nước nằm ở giữa.',q:[1,2,19,22,9,14]},
- nuoc:{n:'Cấp nước, thoát nước',go:['mep',[1,-19,12],[16,2.9,0]],t:'Nâu là thoát xí, xanh lá là thoát ra đường, xanh ngọc là nước mưa, xanh dương là nước cấp.',q:[4,5,2,9,10]},
- dien:{n:'Điện',go:['plan'],t:'Mô hình có đèn, quạt và công tắc theo Đ-01, bật tắt được ở tab Đèn. Dây, ổ cắm và tủ điện chưa dựng.',q:[7,21,24,25,26,27,28]},
+ nuoc:{n:'Cấp nước, thoát nước',go:['mep',[1,-19,12],[16,2.9,0]],t:'Nâu là thoát xí, xanh lá là thoát ra đường, xanh ngọc là nước mưa, xanh dương là nước cấp.',q:[4,5,2,9,10,31]},
+ dien:{n:'Điện',go:['plan'],t:'Mô hình có đèn, quạt và công tắc theo Đ-01, bật tắt được ở tab Đèn. Dây, ổ cắm và tủ điện chưa dựng.',q:[7,21,24,25,26,27,28,30]},
  cua:{n:'Cửa và kính',go:['all',[-13,-9,5],[4,2.9,1.6]],t:'Bấm từng cửa trên mô hình để xem mã và kích thước theo bản vẽ.',q:[6,8,23]},
  hoan:{n:'Gạch, đá, trần, sơn',go:['plan'],t:'Vật liệu hoàn thiện theo bản vẽ kiến trúc và ảnh phối cảnh.',q:[11,15,29]},
  r0:{r:[0,3.2,2.7,5.8],q:[11,29,25]},
  r1:{r:[0,3.2,0,2.7],q:[]},
  r2:{r:[3.2,7.9,0,5.8],q:[11,16,22,24,27]},
- r3:{r:[7.9,11.85,0,5.8],q:[7,2,21,24]},
+ r3:{r:[7.9,11.85,0,5.8],q:[7,30,31,2,21,24]},
  r4:{r:[11.85,14,4.1,5.8],q:[4,11,26]},
  r5:{r:[11.85,15.4,0,4.1],q:[23,9,25]},
  r6:{r:[15.4,19.25,1.4,5.8],q:[8]},
