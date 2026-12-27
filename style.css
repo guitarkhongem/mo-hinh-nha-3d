@@ -55,6 +55,7 @@ h3{font-size:16px;margin:22px 0 8px}
 .q>button:focus-visible{outline:3px solid var(--act)}
 .n{width:28px;height:28px;border-radius:50%;background:var(--hot);color:var(--on);display:grid;place-items:center;font-size:14px;font-weight:700}
 .b .n{background:var(--act)}
+.gy{font-style:normal;font-size:12px;font-weight:600;border:1px solid currentColor;border-radius:6px;padding:0 6px;white-space:nowrap;opacity:.8}
 .q>div{padding:0 0 16px 42px;font-size:15px}
 .q p{margin:0 0 10px}.q .ask{background:var(--soft);border-radius:8px;padding:10px 12px}
 .q.done>button{opacity:.55;text-decoration:line-through}

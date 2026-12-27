@@ -231,7 +231,20 @@ function buildHouse(roofVer,clip){
  const f=(x1,x2,y1,y2,z1,z2,m,n)=>box('furn',x1,x2,y1,y2,z1,z2,m,n?[n,'Vị trí theo KT-01, chiều cao giả định','KT-01']:0);
  const fab=M('#7d8f98'),wh=M('#f4f4f1'),wt=M('#b58455'),blu=M('#5f86a6'),gr=M('#4f8a4a'),blk=M('#23282b'),ks=vm('kimsa');
  const cyl=(x,y,r,z1,z2,m)=>{const g=new THREE.CylinderGeometry(r,r,z2-z1,20);g.translate(x,(z1+z2)/2,-y);add('furn',g,m);return g},ball=(x,y,z,r)=>{const g=new THREE.IcosahedronGeometry(r,1);g.translate(x,z,-y);add('furn',g,gr)};
- f(.85,2.37,.12,.85,0,1.2,wt,'Bàn thờ');f(3.35,7.75,.12,.6,0,.9,wt,'Kệ sách');f(3.4,7.7,5.3,5.68,0,.4,wt,'Kệ tivi');f(4.75,6.2,5.62,5.68,.8,1.65,blk,'Tivi');
+ f(.85,2.37,.12,.85,0,1.2,wt,'Bàn thờ');f(3.4,7.7,5.3,5.68,0,.4,wt,'Kệ tivi');f(4.75,6.2,5.62,5.68,.8,1.65,blk,'Tivi');
+ // kệ sách đề xuất: bệ 0,5 m, kệ trên sâu 0,3 m, góc bo R300 theo KT-03
+ {const g=vm('kesach'),i=['Kệ sách (đề xuất)','Rộng 4,5 m, cao 2,7 m. Bản vẽ chỉ có vị trí và đường bao','KT-01, KT-03'],e=.004,b=(...p)=>box('furn',...p,g,i),mo=M('#efe7d6'),toi=M('#6f5236');
+  const van=(y,z,d=.025)=>{const s=new THREE.Shape();s.moveTo(3.3+e,y);s.lineTo(3.3+e,.4);s.absarc(3.6,.4,.3-e,Math.PI,1.5*Math.PI,false);s.lineTo(7.5,.1+e);s.absarc(7.5,.4,.3-e,1.5*Math.PI,2*Math.PI,false);s.lineTo(7.8-e,y);s.lineTo(3.3+e,y);flat('furn',s,z-d,z,g,i)};
+  van(.6,.9);for(const z of[1.3,1.66,2.02,2.36,2.7])van(.4,z);
+  for(let k=0;k<6;k++)b(3.6+k*.775,3.625+k*.775,.105,.4,.9,2.675);
+  box('furn',3.625,7.5,.103,.112,.9,2.675,mo,i);
+  b(3.304,3.61,.58,.598,.06,.872);b(7.49,7.796,.58,.598,.06,.872);for(let k=0;k<5;k++)b(3.614+k*.775,4.385+k*.775,.58,.598,.06,.872);box('furn',3.304,7.796,.54,.56,0,.06,toi,i);
+  for(let k=0;k<5;k++){b(3.629+k*.775,4.371+k*.775,.382,.4,2.364,2.671);box('furn',3.97+k*.775,4.03+k*.775,.4,.408,2.375,2.385,toi,i)}
+  for(const z of[1.635,2.335])box('furn',3.63,7.49,.37,.382,z-.008,z,M('#fff0cf'),['Dải đèn LED dưới đợt (đề xuất)','Bản vẽ chưa có, chỉ làm nếu bạn muốn','']);
+  for(const x of[4,5.55,7.1])box('furn',x-.06,x+.06,.112,.12,.98,1.06,M('#fbfbf8'),['Ổ cắm đôi trên bệ kệ (đề xuất)','Đ-02 không có ổ cắm nào ở tường này','Đ-02']);
+  // vài cuốn sách cho dễ hình dung
+  const mau=['#7a3b34','#33526b','#c9a45c','#4d6b57','#d9d2c3','#8a8f94'].map(c=>M(c));let r=7;const n=()=>(r=r*16807%2147483647)/2147483647;
+  for(let z=0;z<4;z++)for(let k=0;k<5;k++){if((z*2+k)%4==1)continue;let x=3.64+k*.775+(z%2?.2:0),h=[.9,1.3,1.66,2.02][z],c=4+n()*4|0;while(c--){const w=.022+n()*.028;box('furn',x,x+w,.13,.13+.17+n()*.05,h,h+.2+n()*.09,mau[n()*6|0],i);x+=w+.002}}}
  f(3.8,6.6,.72,1.6,0,.42,fab,'Sofa');f(3.8,6.6,.72,.92,.42,.8,fab);f(6.8,7.7,.72,2.85,0,.42,fab,'Sofa');f(7.5,7.7,.72,2.85,.42,.8,fab);f(4.65,5.95,2.1,2.7,.3,.36,wt,'Bàn trà');f(4.9,5.7,2.25,2.55,0,.3,wt);cyl(5.56,3.15,.32,0,.42,blu);
  f(9.35,10.15,4.2,5.68,.72,.76,wt,'Bàn ăn');cyl(9.75,4.5,.06,0,.72,dark);cyl(9.75,5.4,.06,0,.72,dark);for(const y of[5.35,4.85,4.35])for(const x of[9,10.5])cyl(x,y,.18,0,.45,blu);
  // ô 0,8 × 0,8 m ở góc trục 3 chừa cho tủ lạnh; khoang dưới chậu để hở cho thấy máy lọc nước
