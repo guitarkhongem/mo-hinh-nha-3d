@@ -100,3 +100,4 @@ a{color:var(--act)}
 .gc{display:none;position:absolute;left:50%;top:calc(100% + 5px);transform:translateX(-50%);width:max-content;max-width:190px;padding:4px 8px;border-radius:8px;background:var(--bg);color:var(--ink);border:1px solid var(--line);font-weight:600;font-size:13px;line-height:1.3;text-align:center;white-space:normal;pointer-events:none}.pin.sel .gc,.xd .pin .gc{display:block}
 .gc.tr{top:auto;bottom:calc(100% + 5px)}.pin.sel:has(.gc){z-index:3}
 .pin.far::before,.pin.far::after{pointer-events:none}.xd .gc{top:auto;bottom:calc(100% + 5px)}
+[data-kh]{grid-template-columns:minmax(0,1fr)!important}.st{display:block;color:var(--mute);font-weight:400;font-size:14px;margin-top:2px}

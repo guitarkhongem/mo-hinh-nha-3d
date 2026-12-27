@@ -1,5 +1,5 @@
 // Dựng hình ngôi nhà. Mọi kích thước là mét, theo hệ x, y, z trong data.js.
-const LAYERS={roof:'Mái ngói, mái kính',slab:'Sàn mái bê tông',ceil:'Trần thạch cao',lamp:'Đèn, quạt, công tắc',wall:'Tường',door:'Cửa',furn:'Nội thất',struct:'Cột, dầm, móng',floor:'Nền nhà',water:'Ống nước, bồn, bể',check:'Dấu kiểm tra trước khi đổ bê tông',yard:'Cổng, mái xe, sân trước (theo ảnh)',ground:'Mặt đất'};
+const LAYERS={roof:'Mái ngói, mái kính',slab:'Sàn mái bê tông',ceil:'Trần thạch cao',lamp:'Đèn, quạt, công tắc',wall:'Tường',door:'Cửa',furn:'Nội thất',struct:'Cột, dầm, móng',floor:'Nền nhà',water:'Ống nước, bồn, bể',check:'Dấu kiểm tra dầm móng',asb:'Phần đã xây khác bản vẽ (đo từ ảnh 27/12)',yard:'Cổng, mái xe, sân trước (theo ảnh)',ground:'Mặt đất'};
 function buildHouse(roofVer,clip){
  SANG.init();const G={},root=new THREE.Group();for(const k in LAYERS){G[k]=new THREE.Group();root.add(G[k])}
  const cache={};
@@ -215,8 +215,8 @@ function buildHouse(roofVer,clip){
  i=['Bể tự hoại','Đo từ nét vẽ N-03, sâu khoảng 1,8 m','N-03, N-09'];const tk=M('#8b8f8c',{transparent:true,opacity:.55});box('water',29.87,31.83,1.2,3.61,-2.1,-.32,tk,i);box('water',29.87,30.78,.22,1.08,-1.3,-.32,tk,['Hố ga','Đo từ nét vẽ','N-03']);
  for(const[x,y]of[[13.45,4.1],[15.4,2.5],[19.25,2.5]]){const g=new THREE.TorusGeometry(.17,.035,10,28);if(y==2.5)g.rotateY(Y);g.translate(x+(y==2.5?-.13:0),zs(sx-x+(y>3?y-2.5:0)),-y+(y==2.5?0:.13));add('water',g,red,['Ống đụng dầm móng','Xem điểm 4','N-03, KC.09'])}
 
- // ---- DẤU KIỂM TRA TRƯỚC KHI ĐỔ BÊ TÔNG (xem site.js)
- const marks=CHECK.map(()=>new THREE.MeshLambertMaterial({color:'#ffb400',emissive:'#7a5200',transparent:true,opacity:.6,depthWrite:false,side:THREE.DoubleSide,clippingPlanes:clip}));marks.forEach(m=>m.color.convertSRGBToLinear());
+ // ---- DẤU KIỂM TRA DẦM MÓNG (xem site.js)
+ const marks=CHECK.map(c=>new THREE.MeshLambertMaterial({color:ST[c.s][1],emissive:new THREE.Color(ST[c.s][1]).multiplyScalar(.4),transparent:true,opacity:.6,depthWrite:false,side:THREE.DoubleSide,clippingPlanes:clip}));marks.forEach(m=>m.color.convertSRGBToLinear());
  {const g=.03,tag=(k,m)=>{m.userData.k=k;m.castShadow=false;return m},mk=(k,x1,x2,y1,y2,z1,z2)=>tag(k,box('check',x1,x2,y1,y2,z1,z2,marks[k])),bm=(k,x1,x2,y1,y2,h)=>mk(k,x1-g,x2+g,y1-g,y2+g,-.05-h-g,-.05+g);
   bm(0,-.1,.1,.1,2.3,.4);bm(0,.4,3.1,2.6,2.8,.4);tag(0,arc('check',.4,2.3,g,-.45-g,-.05+g,marks[0]));
   bm(1,-.6,-.1,5.7,5.9,.35);bm(2,.13,.85,5.7,5.9,.35);
@@ -224,8 +224,15 @@ function buildHouse(roofVer,clip){
   for(const[x,y,a]of[[3.2,2.7,'y'],[11.85,4.1,'y'],[15.4,4.1,'y'],[15.4,1.38,'y'],[19.25,1.38,'y'],[22.65,1.38,'y'],[22.65,2.73,'y'],[27.6,1.15,'y'],[27.6,2.73,'y'],[14,4.1,'x'],[14,5.8,'x'],[24.47,2.73,'x'],[24.47,1.15,'x']]){const p=a=='y'?[.1,.4]:[.4,.1];bm(3,x-p[0],x+p[0],y-p[1],y+p[1],a=='y'?.4:.35)}
   for(let n=1;n<10;n++)for(const y of[0,5.8])bm(4,GRID[n]-.13,GRID[n]+.13,y-.13,y+.13,.42);
   for(const b of beams)bm(5,...b);
-  for(const[x,y,a]of[[13.45,4.1,'x'],[15.4,2.5,'y'],[19.25,2.5,'y'],[22.65,2.5,'y'],[27.6,2.5,'y'],[29.1,2.5,'y'],...[0,3.2,7.9,11.85,15.4,19.25,22.65,27.6].map(x=>[x,.95,'y'])]){if(x==29.1)continue;const p=a=='y'?[.12,.2]:[.2,.12];mk(6,x-p[0],x+p[0],y-p[1],y+p[1],-.62,0)}
-  mk(7,29.87-g,31.83+g,1.2-g,3.61+g,-2.13,-.29)}
+  for(const[x,y,a]of[[13.45,4.1,'x'],[15.4,2.5,'y'],[19.25,2.5,'y'],[22.65,2.5,'y'],[27.6,2.5,'y'],[29.1,2.5,'y'],...[0,3.2,7.9,11.85,15.4,19.25,22.65,27.6,29.1].map(x=>[x,.95,'y'])]){const p=a=='y'?[.12,.2]:[.2,.12];mk(6,x-p[0],x+p[0],y-p[1],y+p[1],-.62,0)}
+  mk(7,30.05-g,32.76+g,2.43-g,5.35+g,-.36,-.27);
+  bm(8,27.5,27.7,.1,1.65,.4);bm(8,27.5,27.7,5,5.7,.4);bm(8,19.15,19.35,5,5.7,.4)}
+ // ---- PHẦN ĐÃ XÂY KHÁC BẢN VẼ: đo từ ảnh nhìn từ trên 27/12, sai số khoảng 0,1 m. Khối xanh: đã xây. Nét đỏ: theo bản vẽ
+ {const xa=M('#19b6d2',{transparent:true,opacity:.6}),i=['Dầm sân sau đã đổ','Mép ngoài khoảng 33,9 m từ trục 1, KT-01 vẽ 32,2 m. Chiều cao dầm là giả định','Đo từ ảnh 27/12'],j=['Bể tự hoại đã xây','Khoảng 2,7 × 2,9 m, N-03 vẽ khoảng 2,0 × 2,43 m. Chiều sâu chưa đo, phần bị tôn che chưa vẽ','Đo từ ảnh 27/12'],b=(...p)=>box('asb',...p);
+  b(29.2,33.7,-.1,.1,-.4,-.05,xa,i);b(29.2,33.7,5.7,5.9,-.4,-.05,xa,i);b(33.7,33.9,-.1,5.9,-.4,-.05,xa,i);
+  const t=(x1,x2,y1,y2)=>b(x1,x2,y1,y2,-2.1,-.3,xa,j);t(30.05,30.22,2.43,5.35);t(32.59,32.76,2.43,5.35);t(30.22,32.59,2.43,2.6);t(30.22,32.59,5.18,5.35);t(31.27,31.44,2.6,5.18);t(30.22,31.27,4.18,4.35);t(31.44,31.9,4.18,4.35);t(31.44,31.9,3.3,3.45);
+  const net=(x1,y1,x2,y2,z,q)=>{const L=Math.hypot(x2-x1,y2-y1),n=Math.max(3,2*Math.round(L/.36)+1);for(let k=0;k<n;k+=2){const f=k/n,g=(k+1)/n,X=[x1+(x2-x1)*f,x1+(x2-x1)*g],Y=[y1+(y2-y1)*f,y1+(y2-y1)*g];b(Math.min(...X)-.025,Math.max(...X)+.025,Math.min(...Y)-.025,Math.max(...Y)+.025,z,z+.05,red,q)}};
+  const q=['Bể theo bản vẽ','Khoảng 2,0 × 2,43 m','N-03'];net(29.85,1.2,31.85,1.2,-.3,q);net(29.85,3.63,31.85,3.63,-.3,q);net(29.85,1.2,29.85,3.63,-.3,q);net(31.85,1.2,31.85,3.63,-.3,q);net(32.2,-.1,32.2,5.9,-.04,['Mép sân sau theo bản vẽ','Cách trục 1 là 32,2 m','KT-01'])}
 
  // ---- NỘI THẤT
  const f=(x1,x2,y1,y2,z1,z2,m,n)=>box('furn',x1,x2,y1,y2,z1,z2,m,n?[n,'Vị trí theo KT-01, chiều cao giả định','KT-01']:0);

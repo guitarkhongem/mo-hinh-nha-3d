@@ -5,10 +5,10 @@ ASK.push(
   a:'Ghi đủ các lớp nền, chiều dày, mác bê tông và cách đầm chặt.'},
  {lv:1,t:'Chưa thấy kết quả khảo sát đất nền',p:[3.2,0,-1.2],cam:[-4,-9,3],to:[5,2,-1],v:'struct',
   d:'KC.05 tính móng với giả thiết đất chịu được 1,8 kg/cm². Trong hồ sơ không có kết quả khảo sát để xác nhận con số này.',e:'',
-  a:'Kỹ sư kiểm tra đất tại hố móng đầu tiên và ghi vào biên bản nghiệm thu.'},
+  a:'Móng và dầm móng đã làm. Xin biên bản nghiệm thu hố móng, xem có ghi kết quả kiểm tra đất không. Nếu không có, hỏi kỹ sư cách đánh giá lại.'},
  {lv:1,t:'Bê tông lót và móng tường ghi nhiều mác khác nhau',p:[11.85,0,-1.3],cam:[8,-9,2],to:[12,2,-1],v:'struct',
   d:'KC.01 có chỗ ghi bê tông lót mác 75 dày 50 mm, có chỗ ghi mác 100. KC.05 ghi mác 100, KC.04 vẽ dày 100 mm. Ở KC.09, lớp lót dưới móng tường ghi mác 75. Phần xây móng tường cũng ghi mác 75.',e:'',
-  a:'Chốt một loại bê tông lót và một mác cho móng tường.'},
+  a:'Phần này đã làm. Hỏi nhà thầu đã dùng mác nào cho lớp lót và móng tường, xin phiếu giao bê tông và kết quả mẫu nén để lưu.'},
  {lv:1,t:'Khung kèo mái chưa có trong bản kết cấu',p:[4.6,1.2,4.9],cam:[-4,-10,9],to:[6,2.9,4],v:'all',
   d:'Bản kết cấu chỉ có giằng mái, kèm râu thép Ø6 để hàn xà gồ. Không có tờ bố trí kèo, xà gồ và cách neo kèo.',e:'Vì vậy mô hình không dựng kèo.',
   a:'Bổ sung bản vẽ kèo, li tô, cách neo vào giằng và để kỹ sư duyệt.'},
@@ -57,15 +57,15 @@ ASK.push(
  {lv:1,t:'Ống thoát ngầm chạy suốt nhà, chưa có chỗ mở ra thông tắc',gc:'Khoảng 28 m dưới nền, không vẽ nắp thông tắc',p:[13.6,1.02,-.5],m:[[5.6,1.02,-.75],[21,1.02,-.35]],cam:[2,-15,9],to:[14,2.6,-.4],v:'mep',
   d:'N-03 vẽ hai ống D110 đi dưới hành lang, sân trong, bếp, phòng khách rồi ra trước nhà. Ống nước rửa dài khoảng 28 m, nhận nước máy giặt, hai WC và chậu bếp. Trên mặt bằng không có nắp thông tắc hay hố thăm nào, trừ hố ở sân sau.',
   e:'N-08 có vẽ chi tiết nắp thông tắc và N-10 tính 1 tê, 1 nắp, nhưng không tờ nào ghi đặt ở đâu. N-05 vẽ hai ống thông hơi lên khỏi mái, N-03 và N-04 cũng không cho vị trí. Nếu nghẹt giữa đường thì phải đục nền.',
-  a:'Đặt nắp thông tắc ở đâu, mấy cái? Nên có ít nhất ở sân trong và trước nhà. Vẽ luôn vị trí ống thông hơi trước khi lấp ống.'},
+  a:'Dầm móng đã đổ nhưng chưa thấy đặt ống, nên vẫn thêm được. Đặt nắp thông tắc ở đâu, mấy cái? Nên có ở chỗ ống đổi hướng, sân trong và hai đầu tuyến. Chốt luôn vị trí ống thông hơi trước khi lấp đất.'},
  {lv:1,t:'Mái sau đổ nước xuống sân sau, không có máng',gc:'Khoảng 50 m² mái, một phễu thu ở góc sân',p:[31.4,3,3.5],m:[[31.84,.31,-.28]],cam:[38,-6,7],to:[30.6,2.9,1.4],v:'all',
   d:'KT-09 có máng inox cho mái trước, còn mái sau không vẽ máng. Dốc sau dài 9,2 m, rộng 5,6 m, tức khoảng 50 m², nước rơi thẳng xuống sân sau rộng 2,9 m. N-03 chỉ có một phễu thu ở góc sân, chảy vào cùng hố với nước ra từ bể tự hoại.',
   e:'Khi mưa to, nước bắn vào khu giặt và cửa kính phòng ngủ lớn. Hố đầy thì nước có thể dội ngược về bể tự hoại.',
-  a:'Thêm máng và ống xuống cho mái sau, tách đường nước mưa khỏi hố sau bể tự hoại. Hỏi luôn ống xuống của máng trước đi vào đâu, vì N-03 không vẽ.'},
+  a:'Vẫn làm được, vì sân sau chưa lấp đất. Sân đã đổ sâu hơn bản vẽ khoảng 1,7 m và bể đã dịch chỗ, nên phải vẽ lại phễu thu và hố ga. Thêm máng và ống xuống cho mái sau, tách đường nước mưa khỏi hố sau bể tự hoại. Hỏi luôn ống xuống của máng trước đi vào đâu, vì N-03 không vẽ.'},
  {lv:1,t:'Sân trong không có phễu thu sàn và vòi nước',gc:'Có cây, lát đá, nhưng không có chỗ thoát nước',p:[13.4,1,.03],m:[[12.2,3.7,.5]],cam:[13.5,.9,9.5],to:[13.6,2.1,0],v:'plan',
   d:'N-03 chỉ vẽ hai ống đứng đưa nước mái xuống. N-10 tính 4 phễu thu sàn, vừa đủ cho hai WC. N-01 có vòi ở trước nhà và sân sau, sân trong không có. KT-10 vẽ nền sân trong bằng nền nhà, cùng ±0,000.',
   e:'Khi tưới cây, lau rửa hoặc mưa hắt qua ô chớp, nước chảy sang bếp và hành lang, sàn dễ trơn. Đây là lối đi từ phòng ngủ ra WC 01.',
-  a:'Thêm một phễu thu sàn có xi phông, hạ nền sân trong khoảng 20–50 mm hoặc làm ngạch, và một vòi nước. Ống nước lạnh đã đi sát bên, trong WC 01.'},
+  a:'Đất trong sân chưa lấp nên bây giờ là lúc dễ đặt ống nhất, ống đi dưới đáy dầm. Thêm một phễu thu sàn có xi phông, hạ nền sân trong khoảng 20–50 mm hoặc làm ngạch, và một vòi nước. Ống nước lạnh đã đi sát bên, trong WC 01.'},
  {lv:1,t:'Hút mùi bếp và quạt WC 01 chưa có đường xả ra ngoài',gc:'Có điện chờ, không có ống xả',p:[11.7,1.55,1.9],m:[[13.48,5.37,2.75]],cam:[9.2,2.9,1.65],to:[11.8,1.6,1.6],v:'walk',
   d:'Đ-02 có điện chờ hút mùi trên bếp từ. Đ-01 đặt quạt trần trong WC 01, phòng không có cửa sổ. Không tờ nào vẽ ống xả, lỗ qua tường hay qua sàn mái, và bảng vật tư cũng không có ống gió.',
   e:'Sau lưng bếp là sân trong lợp kính. Xả ra đó thì mùi quay lại nhà và vào phòng hai giường, vì cửa sổ duy nhất của phòng này mở ra sân trong.',
@@ -98,8 +98,8 @@ ASK.push(
   d:'Sơ đồ N-05 có máy bơm hút sau đồng hồ, đẩy nước lên bồn. Mặt bằng N-01 không vẽ máy bơm, N-10 không tính, Đ-02 và Đ-03 không có ổ cắm hay nhánh điện cho máy.',
   e:'Ghim đặt ở chỗ ống vào nhà, không phải chỗ đề xuất. Máy bơm kêu và cần chỗ khô, dễ sửa, nên tránh cạnh phòng ngủ.',
   a:'Đặt máy bơm ở đâu, cấp điện từ nhánh nào? Chờ sẵn ổ cắm có chống giật và công tắc phao của bồn.'},
- {lv:2,g:1,t:'Chưa có chỗ phơi đồ',gc:'Sân sau hở trời khoảng 0,6 m',p:[30.5,1.4,1.9],m:[[28.2,2.2,.95]],cam:[31.95,5.2,1.7],to:[29.3,1.2,1.2],v:'walk',
-  d:'KT-01 có máy giặt nhưng không vẽ chỗ phơi. KT-02 cho thấy mái sau che gần hết sân sau, chỉ còn dải hở trời khoảng 0,6 m sát tường cuối đất.',
+ {lv:2,g:1,t:'Chưa có chỗ phơi đồ',gc:'Theo bản vẽ, sân sau hở trời khoảng 0,6 m',p:[30.5,1.4,1.9],m:[[28.2,2.2,.95]],cam:[31.95,5.2,1.7],to:[29.3,1.2,1.2],v:'walk',
+  d:'KT-01 có máy giặt nhưng không vẽ chỗ phơi. KT-02 cho thấy mái sau che gần hết sân sau, chỉ còn dải hở trời khoảng 0,6 m sát tường cuối đất. Dầm sân sau đã đổ ra xa hơn khoảng 1,7 m, nên dải hở thực tế có thể rộng khoảng 2,3 m.',
   e:'Hai dàn nóng điều hòa trên ĐH-01 cũng ở khu giặt, chiếm một phần tường. Dưới mái thì phơi được khi mưa, nhưng ít nắng.',
   a:'Có thể dùng giàn phơi kéo treo dưới mái, dọc tường trục A. Cần chừa chỗ bắt vít chịu lực và tránh hướng gió dàn nóng. Nếu định mua máy sấy, thêm ổ cắm và chỗ đặt.'},
  {lv:2,g:1,t:'Kệ sách phòng khách: đề xuất, chờ bạn duyệt',gc:'Đề xuất: 4,5 m, cao 2,7 m',p:[5.55,.45,2.2],cam:[5.55,4.7,1.6],to:[5.55,.3,1.4],v:'walk',
@@ -107,7 +107,7 @@ ASK.push(
   e:'Lưng sofa cách kệ chỉ khoảng 0,09 m, nên tủ dưới không mở cánh được. Vì vậy bệ dưới để rỗng, ốp tấm tháo được để đi dây, đồ cần cất kín để ở tầng trên. Trên mặt bệ có 3 ổ cắm đôi. Bốn tầng đầy sách có thể nặng khoảng 450 kg, nên khung phải đứng trên nền, vít vào tường chỉ để chống đổ.',
   a:'Bạn duyệt kiểu này, hay muốn cánh kín nhiều hơn? Đi dây ổ cắm và đèn kệ trước khi trát tường. Thợ đo lại hốc sau khi trát xong rồi mới cắt ván.'}
 );
-const WHEN=[['Trước khi làm móng, nền',[3,4,5,12,16,17,18,32,33,34]],['Trước khi xây tường, làm mái',[1,2,9,10,14,19,20,22,35,36,37]],['Trước khi đi điện, đặt cửa, lát ốp',[6,7,8,11,21,23,24,25,26,27,28,29,30,31,38,39,40,41,42,43,44]],['Phần ngoài nhà',[13,15]]];
+const WHEN=[['Trước khi lấp đất, làm nền',[3,4,5,12,16,17,18,32,33,34]],['Trước khi xây tường, làm mái',[1,2,9,10,14,19,20,22,35,36,37]],['Trước khi đi điện, đặt cửa, lát ốp',[6,7,8,11,21,23,24,25,26,27,28,29,30,31,38,39,40,41,42,43,44]],['Phần ngoài nhà',[13,15]]];
 
 // phần nhà. r: khung trên mặt bằng [x1,x2,y1,y2]; room: thứ tự trong ROOMS
 const PARTS={
