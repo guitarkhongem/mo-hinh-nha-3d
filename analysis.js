@@ -33,7 +33,7 @@ const PARTS={
  khung:{n:'Cột, dầm, sàn mái, tường',go:['struct',[-3,-17,11],[15,2.9,1.4]],t:'Thép cột, dầm mái, sàn mái, giằng mái cộng lại 3.862 kg: cột 566, dầm mái 1.483, sàn mái 1.684, giằng 129. Chưa tính hao hụt và lanh tô.',q:[20,3,2,12]},
  mai:{n:'Mái ngói',go:['all',[-8,-16,13],[13,2.9,4]],t:'Hai mái dốc lệch nhau, mái trước cao +5,750, mái sau +6,350 theo mặt cắt. Phần mái kính và rãnh nước nằm ở giữa.',q:[1,2,19,22,9,14]},
  nuoc:{n:'Cấp nước, thoát nước',go:['mep',[1,-19,12],[16,2.9,0]],t:'Nâu là thoát xí, xanh lá là thoát ra đường, xanh ngọc là nước mưa, xanh dương là nước cấp.',q:[4,5,2,9,10]},
- dien:{n:'Điện',go:['plan'],t:'Mô hình chưa dựng dây và thiết bị điện, nên phần này chỉ có nội dung đối chiếu.',q:[7,21]},
+ dien:{n:'Điện',go:['plan'],t:'Mô hình có đèn, quạt trần đặt theo KT-17. Dây, ổ cắm và tủ điện chưa dựng.',q:[7,21]},
  cua:{n:'Cửa và kính',go:['all',[-13,-9,5],[4,2.9,1.6]],t:'Bấm từng cửa trên mô hình để xem mã và kích thước theo bản vẽ.',q:[6,8,23]},
  hoan:{n:'Gạch, đá, trần, sơn',go:['plan'],t:'Vật liệu hoàn thiện theo bản vẽ kiến trúc và ảnh phối cảnh.',q:[11,15]},
  r0:{r:[0,3.2,2.7,5.8],q:[11]},
